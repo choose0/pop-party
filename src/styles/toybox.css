@@ -1,0 +1,209 @@
+:root {
+  --bg-canvas: #FAF7F0;
+  --surface: #FFFFFF;
+  --surface-muted: #F3EFE6;
+  --ink: #1C1B29;
+  --ink-soft: #646175;
+
+  --brand-red: #FF4F5E;
+  --brand-red-soft: #FFE5E8;
+  --brand-yellow: #FFD23F;
+  --brand-yellow-soft: #FFF5CC;
+  --brand-mint: #2EC4B6;
+  --brand-mint-soft: #D9F7F3;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(28, 27, 41, 0.065) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  touch-action: manipulation;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Jua', 'Noto Sans KR', sans-serif;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toy-card {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 18px;
+}
+
+.toy-btn {
+  appearance: none;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 14px 20px;
+  font-family: 'Jua', 'Noto Sans KR', sans-serif;
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: var(--brand-yellow);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.toy-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.toy-btn-sm {
+  padding: 8px 14px;
+  border-radius: 14px;
+  box-shadow: 0 3.5px 0 var(--ink);
+  font-size: 0.95rem;
+  width: auto;
+}
+
+.toy-btn-sm:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1.5px 0 var(--ink);
+}
+
+.toy-input {
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: var(--surface-muted);
+  color: var(--ink);
+  outline: none;
+  user-select: text;
+}
+
+.toy-input:focus {
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--brand-yellow);
+}
+
+.toy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: var(--surface);
+  box-shadow: 0 2.5px 0 var(--ink);
+}
+
+.pop-in {
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.float-bob {
+  animation: floatBob 2.4s ease-in-out infinite;
+}
+
+.wobble-shake {
+  animation: wobbleShake 0.28s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+@keyframes wobbleShake {
+  0%, 100% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.06);
+  }
+}
+
+/* Clean Toybox range slider for Telepathy */
+.toy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--surface-muted) 0%, var(--brand-yellow) 100%);
+  border: 2.5px solid var(--ink);
+  outline: none;
+}
+
+.toy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.toy-slider::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+}

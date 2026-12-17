@@ -1,0 +1,208 @@
+import type { MiniGameId, MiniGameMeta } from './types';
+
+export const MINI_GAME_ORDER: MiniGameId[] = [
+  'telepathy',
+  'stopwatch',
+  'soda_shake',
+  'fake_signal',
+  'balloon_chicken',
+  'trivia_quiz',
+  'bomb_pass',
+  'quick_draw',
+  'gyro_balance',
+  'color_hunter',
+  'unique_number',
+  'stroop_speed',
+  'target_quiz',
+  'mini_liar',
+  'chosung_relay',
+  'math_compare',
+  'emoji_cipher',
+  'korean_cipher',
+  'celeb_quiz',
+  'basketball_shoot',
+];
+
+export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
+  telepathy: {
+    id: 'telepathy',
+    title: '텔레파시 밸런스',
+    subtitle: '우리 지금 통하고 있니?',
+    emoji: '🧠',
+    accentColor: '#FFD23F',
+    howToPlay: '질문을 보고 모두가 같은 선택지나\n비슷한 숫자를 찍으면 대박 점수!',
+  },
+  stopwatch: {
+    id: 'stopwatch',
+    title: '블라인드 스톱워치',
+    subtitle: '3초 뒤 숫자가 사라진다!',
+    emoji: '⏱️',
+    accentColor: '#2EC4B6',
+    howToPlay: '숫자가 가려진 뒤 머릿속으로 박자를 세어\n목표 시간에 가장 가깝게 멈추세요.',
+  },
+  soda_shake: {
+    id: 'soda_shake',
+    title: '쉐이크 탄산폭탄',
+    subtitle: '10초 안에 미친 듯이 흔들어!',
+    emoji: '🥤',
+    accentColor: '#FF4F5E',
+    howToPlay: '폰을 흔들거나 버튼을 마구 연타해\n탄산 압력을 가장 높이 채우세요!',
+  },
+  fake_signal: {
+    id: 'fake_signal',
+    title: '가짜 신호 순발력',
+    subtitle: '속지 마! 초록불에만 탭!',
+    emoji: '⚡',
+    accentColor: '#2EC4B6',
+    howToPlay: '함정 신호에 속으면 감점 & 기절!\n진짜 초록불이 켜질 때 가장 먼저 누르세요.',
+  },
+  balloon_chicken: {
+    id: 'balloon_chicken',
+    title: '풍선 치킨게임',
+    subtitle: '터지기 직전에 손 떼기!',
+    emoji: '🎈',
+    accentColor: '#FF4F5E',
+    howToPlay: '버튼을 꾹 눌러 풍선을 키우다\n터지기 직전에 손을 떼세요! 터지면 0점!',
+  },
+  trivia_quiz: {
+    id: 'trivia_quiz',
+    title: '난이도별 상식 퀴즈',
+    subtitle: '쉬움 → 보통 → 어려움 3연전!',
+    emoji: '🎓',
+    accentColor: '#FFD23F',
+    howToPlay: '라운드마다 어려워지는 상식 퀴즈!\n빠르고 정확하게 맞힐수록 고득점!',
+  },
+  bomb_pass: {
+    id: 'bomb_pass',
+    title: '폭탄 돌리기',
+    subtitle: '미션 깨고 남에게 떠넘겨!',
+    emoji: '💣',
+    accentColor: '#FF4F5E',
+    howToPlay: '화살표 미션 3개를 순서대로 눌러 잠금을 풀고\n다른 친구에게 폭탄을 넘기세요!',
+  },
+  quick_draw: {
+    id: 'quick_draw',
+    title: '15초 스피드 낙서',
+    subtitle: '출제자의 그림을 맞혀라!',
+    emoji: '🖍️',
+    accentColor: '#FFD23F',
+    howToPlay: '출제자가 그린 그림을 보고\n4개 보기 중 정답을 가장 빠르게 맞히세요!',
+  },
+  gyro_balance: {
+    id: 'gyro_balance',
+    title: '자이로 균형 잡기',
+    subtitle: '바람을 버티고 중앙을 지켜라!',
+    emoji: '⚖️',
+    accentColor: '#2EC4B6',
+    howToPlay: '폰을 좌우로 기울이거나 버튼으로\n구슬이 레일 밖으로 떨어지지 않게 버티세요!',
+  },
+  color_hunter: {
+    id: 'color_hunter',
+    title: '컬러 헌터',
+    subtitle: '주변에서 비슷한 색을 찍어라!',
+    emoji: '📸',
+    accentColor: '#FFD23F',
+    howToPlay: '제시된 목표 색깔과 가장 비슷한 색을\n사진으로 찍거나 골라 제출하세요!',
+  },
+  unique_number: {
+    id: 'unique_number',
+    title: '눈치 숫자',
+    subtitle: '남과 겹치면 즉시 탈락!',
+    emoji: '🔢',
+    accentColor: '#2EC4B6',
+    howToPlay: '1~9 중 비밀 숫자 하나를 고르세요.\n남과 겹치면 0점! 안 겹친 숫자가 이깁니다!',
+  },
+  stroop_speed: {
+    id: 'stroop_speed',
+    title: '색깔 배신자',
+    subtitle: '글자 색깔 vs 글자 뜻!',
+    emoji: '🎨',
+    accentColor: '#FF4F5E',
+    howToPlay: '지시에 따라 글자의 색깔 또는 뜻을\n12초 동안 가장 많이 맞히세요!',
+  },
+  target_quiz: {
+    id: 'target_quiz',
+    title: '이 친구를 맞혀라!',
+    subtitle: '주인공의 속마음 맞히기!',
+    emoji: '🎯',
+    accentColor: '#FFD23F',
+    howToPlay: '주인공은 내 진짜 선택을 고르고,\n나머지는 주인공이 고를 답을 맞혀보세요!',
+  },
+  mini_liar: {
+    id: 'mini_liar',
+    title: '초고속 미니 라이어',
+    subtitle: '다른 단어를 받은 1명을 찾아라!',
+    emoji: '🕵️',
+    accentColor: '#FF4F5E',
+    howToPlay: '모두에게 비슷한 단어가 주어집니다.\n짧은 힌트를 보고 라이어를 검거하세요!',
+  },
+  chosung_relay: {
+    id: 'chosung_relay',
+    title: '초성 서바이벌',
+    subtitle: '돌아가며 7초 안에 단어 입력!',
+    emoji: '🔤',
+    accentColor: '#2EC4B6',
+    howToPlay: '내 차례가 오면 7초 안에 초성에 맞는\n2글자 단어를 입력하세요! 중복·실패 시 탈락!',
+  },
+  math_compare: {
+    id: 'math_compare',
+    title: '부등호 스피드 암산',
+    subtitle: '어느 쪽 식이 더 클까?',
+    emoji: '🧮',
+    accentColor: '#FFD23F',
+    howToPlay: '양쪽 식의 값을 빠르게 비교해\n12초 동안 더 큰 쪽(또는 같음)을 고르세요!',
+  },
+  emoji_cipher: {
+    id: 'emoji_cipher',
+    title: '이모지 암호 해독',
+    subtitle: '이모지가 뜻하는 단어는?',
+    emoji: '🧩',
+    accentColor: '#2EC4B6',
+    howToPlay: '이모지 조합이 가리키는 영화·속담·음식을\n보기에서 가장 빠르게 맞히세요!',
+  },
+  korean_cipher: {
+    id: 'korean_cipher',
+    title: '외국인 금지 한국어',
+    subtitle: '한국인만 읽을 수 있는 암호!',
+    emoji: '🔡',
+    accentColor: '#FF4F5E',
+    howToPlay: '기묘하게 변형된 한글 문장이나 단어를\n원래 한국어로 해독해 직접 입력하세요!',
+  },
+  celeb_quiz: {
+    id: 'celeb_quiz',
+    title: '유명인 선착순 퀴즈',
+    subtitle: '사진 보고 이름 맞혀 탈출하기!',
+    emoji: '🌟',
+    accentColor: '#FFD23F',
+    howToPlay: '사진 속 유명인 이름을 가장 먼저 맞히세요!\n통과한 사람은 다음 문제에 참여하지 않습니다.',
+  },
+  basketball_shoot: {
+    id: 'basketball_shoot',
+    title: '포켓 농구 슛',
+    subtitle: '드래그로 포물선 슛 대결!',
+    emoji: '🏀',
+    accentColor: '#FF4F5E',
+    howToPlay: '농구공을 당겨 조준하고 골대에 넣으세요!\n15초 동안 가장 많이 넣는 사람이 우승!',
+  },
+};
+
+export interface CharacterChoice {
+  id: string;
+  label: string;
+  color: string;
+}
+
+export const CHARACTER_CHOICES: CharacterChoice[] = [
+  { id: 'fox', label: '여우', color: '#FF4D6D' },
+  { id: 'frog', label: '개구리', color: '#4ADE80' },
+  { id: 'chick', label: '병아리', color: '#FACC15' },
+  { id: 'cat', label: '고양이', color: '#FB923C' },
+  { id: 'bunny', label: '토끼', color: '#F472B6' },
+  { id: 'bear', label: '곰돌이', color: '#38BDF8' },
+  { id: 'octo', label: '문어', color: '#A78BFA' },
+  { id: 'dino', label: '공룡', color: '#2DD4BF' },
+];
+
+export const AVATAR_CHOICES = CHARACTER_CHOICES.map((c) => c.id);
+
+export const COLOR_CHOICES = CHARACTER_CHOICES.map((c) => c.color);
