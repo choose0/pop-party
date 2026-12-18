@@ -44,34 +44,30 @@ body,
 .app-shell {
   width: 100%;
   max-width: 480px;
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
   margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  padding: max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
+  overflow-y: auto;
 }
 
 .toy-card {
   background: var(--surface);
   border: 2px solid var(--ink);
-  border-radius: 22px;
-  box-shadow: 0 4px 14px rgba(28, 27, 41, 0.08);
-  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(28, 27, 41, 0.07);
+  padding: 12px;
 }
 
-.stage-center {
+.stage-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  width: 100%;
-}
-
-.stage-inner {
-  margin: auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  gap: 10px;
+  min-height: 0;
   width: 100%;
 }
 
@@ -105,11 +101,12 @@ body,
 }
 
 .toy-btn-sm {
-  padding: 8px 14px;
+  padding: 7px 12px;
   border: 2px solid var(--ink);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 2px 0 var(--ink);
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 0.9rem;
   width: auto;
 }
 
@@ -139,12 +136,12 @@ body,
 .toy-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border: 1.5px solid rgba(28, 27, 41, 0.25);
   border-radius: 999px;
-  padding: 5px 12px;
-  font-weight: 800;
-  font-size: 0.85rem;
+  padding: 4px 10px;
+  font-weight: 600;
+  font-size: 0.82rem;
   background: var(--surface);
   box-shadow: none;
 }

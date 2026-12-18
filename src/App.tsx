@@ -61,8 +61,7 @@ export function App() {
     <div className="app-shell">
       <TopBar room={room} onLeave={leaveRoom} />
 
-      <main className="stage-center">
-        <div className="stage-inner">
+      <main className="stage-body">
           {room.phase === 'lobby' && (
         <LobbyScreen
           room={room}
@@ -148,7 +147,6 @@ export function App() {
           {room.phase === 'final_podium' && (
             <FinalPodium room={room} playerId={playerId} onPlayAgain={playAgain} />
           )}
-        </div>
       </main>
     </div>
   );

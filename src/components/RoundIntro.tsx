@@ -79,29 +79,32 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, flex: 1 }}>
-      {/* Game Explanation Card */}
+    <>
+      {/* Center (flex: 1): Game Explanation Card */}
       <div
         className="toy-card pop-in"
         style={{
+          flex: 1,
+          minHeight: 0,
           background: 'var(--surface)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
+          justifyContent: 'center',
           textAlign: 'center',
           gap: 12,
-          padding: '22px 18px',
+          padding: '18px 16px',
         }}
       >
-        <span className="toy-pill" style={{ background: 'var(--brand-yellow)', fontSize: '0.95rem' }}>
+        <span className="toy-pill" style={{ background: 'var(--brand-yellow)', fontSize: '0.88rem' }}>
           GAME {room.currentGameIndex + 1} / {room.totalGames} · {room.subRoundsPerGame}라운드
         </span>
 
-        <div className="float-bob" style={{ fontSize: '4.5rem', lineHeight: 1 }}>
+        <div className="float-bob" style={{ fontSize: '4.2rem', lineHeight: 1 }}>
           {meta.emoji}
         </div>
 
-        <h2 className="font-display" style={{ margin: 0, fontSize: '2rem' }}>
+        <h2 className="font-display" style={{ margin: 0, fontSize: '1.85rem' }}>
           {meta.title}
         </h2>
 
@@ -110,9 +113,9 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
             background: 'var(--surface-muted)',
             border: '2px solid var(--ink)',
             borderRadius: 16,
-            padding: '14px 16px',
-            fontWeight: 800,
-            fontSize: '0.98rem',
+            padding: '12px 14px',
+            fontWeight: 500,
+            fontSize: '0.94rem',
             lineHeight: 1.55,
             whiteSpace: 'pre-line',
             wordBreak: 'keep-all',
@@ -121,17 +124,17 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
         >
           {meta.howToPlay}
           {room.currentGameId === 'soda_shake' && (
-            <div style={{ marginTop: 6, fontSize: '0.82rem', color: '#E11D48' }}>
+            <div style={{ marginTop: 6, fontSize: '0.8rem', fontWeight: 500, color: '#E11D48' }}>
               💡 폰 흔들기 또는 화면 버튼 연타 모두 지원!
             </div>
           )}
           {room.currentGameId === 'gyro_balance' && (
-            <div style={{ marginTop: 6, fontSize: '0.82rem', color: '#0F766E' }}>
+            <div style={{ marginTop: 6, fontSize: '0.8rem', fontWeight: 500, color: '#0F766E' }}>
               💡 폰 기울이기(자이로) 또는 좌우 버튼 모두 지원!
             </div>
           )}
           {room.currentGameId === 'color_hunter' && (
-            <div style={{ marginTop: 6, fontSize: '0.82rem', color: '#1D4ED8' }}>
+            <div style={{ marginTop: 6, fontSize: '0.8rem', fontWeight: 500, color: '#1D4ED8' }}>
               💡 카메라 촬영 / 사진 업로드 / PC 컬러 피커 모두 지원!
             </div>
           )}
@@ -142,7 +145,7 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
             <button
               type="button"
               className="toy-btn toy-btn-sm"
-              style={{ background: '#E0F2FE', width: '100%' }}
+              style={{ background: 'var(--surface-muted)', width: '100%' }}
               onClick={() => void handleRequestSensor()}
             >
               {motionStatus === 'denied'
@@ -152,70 +155,71 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
           )}
       </div>
 
-      {/* Player Ready Status Chips */}
-      <div className="toy-card pop-in" style={{ padding: 14 }}>
-        <div style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>
-          준비 현황 ({room.readyIds.length}/{room.players.length})
+      {/* Bottom: Ready Chips + Ready CTA / Countdown */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
+        <div className="toy-card pop-in" style={{ padding: 12 }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 500, color: 'var(--ink-soft)', marginBottom: 6 }}>
+            준비 현황 ({room.readyIds.length}/{room.players.length})
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {room.players.map((p) => {
+              const ready = room.readyIds.includes(p.id);
+              return (
+                <span
+                  key={p.id}
+                  className="toy-pill"
+                  style={{
+                    background: ready ? 'var(--brand-mint-soft)' : 'var(--surface-muted)',
+                    fontWeight: 500,
+                    opacity: ready ? 1 : 0.8,
+                    fontSize: '0.78rem',
+                  }}
+                >
+                  <CharacterAvatar avatar={p.avatar} color={p.color} size={20} /> {p.name} {ready ? '✅' : '⏳'}
+                </span>
+              );
+            })}
+          </div>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {room.players.map((p) => {
-            const ready = room.readyIds.includes(p.id);
-            return (
-              <span
-                key={p.id}
-                className="toy-pill"
-                style={{
-                  background: ready ? 'var(--brand-mint-soft)' : 'var(--surface-muted)',
-                  opacity: ready ? 1 : 0.78,
-                  fontSize: '0.82rem',
-                }}
-              >
-                <CharacterAvatar avatar={p.avatar} color={p.color} size={22} /> {p.name} {ready ? '✅ 준비' : '⏳ 대기'}
-              </span>
-            );
-          })}
-        </div>
-      </div>
 
-      {/* Countdown or Ready Button */}
-      {countingDown ? (
-        <div
-          className="toy-card pop-in"
-          style={{
-            background: 'var(--brand-yellow)',
-            textAlign: 'center',
-            padding: '20px 16px',
-          }}
-        >
-          <div style={{ fontWeight: 800, fontSize: '0.95rem', marginBottom: 4 }}>
-            모두 준비 완료! 곧 시작합니다!
+        {countingDown ? (
+          <div
+            className="toy-card pop-in"
+            style={{
+              background: 'var(--brand-yellow)',
+              textAlign: 'center',
+              padding: '14px 16px',
+            }}
+          >
+            <div style={{ fontWeight: 500, fontSize: '0.9rem', marginBottom: 2 }}>
+              모두 준비 완료! 곧 시작합니다!
+            </div>
+            <div className="font-display" style={{ fontSize: '2.6rem', lineHeight: 1.05 }}>
+              {leftSec > 0 ? `${leftSec}` : 'START! 🚀'}
+            </div>
           </div>
-          <div className="font-display" style={{ fontSize: '3.2rem', lineHeight: 1.1 }}>
-            {leftSec > 0 ? `${leftSec}` : 'START! 🚀'}
-          </div>
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="toy-btn"
-          disabled={isReady}
-          onClick={() => {
-            sound.playPop();
-            vibrate(25);
-            onReady();
-          }}
-          style={{
-            background: isReady ? 'var(--surface-muted)' : 'var(--brand-red)',
-            color: isReady ? 'var(--ink)' : '#FFFFFF',
-            fontSize: '1.35rem',
-            padding: '18px 20px',
-          }}
-        >
-          {isReady
-            ? '✅ 준비 완료! 다른 친구들 대기 중...'
-            : '🙋 준비 완료! (READY)'}
-        </button>
-      )}
-    </div>
+        ) : (
+          <button
+            type="button"
+            className="toy-btn"
+            disabled={isReady}
+            onClick={() => {
+              sound.playPop();
+              vibrate(25);
+              onReady();
+            }}
+            style={{
+              background: isReady ? 'var(--surface-muted)' : 'var(--brand-red)',
+              color: isReady ? 'var(--ink)' : '#FFFFFF',
+              fontSize: '1.2rem',
+            }}
+          >
+            {isReady
+              ? '✅ 준비 완료! 다른 친구들 대기 중...'
+              : '🙋 준비 완료! (READY)'}
+          </button>
+        )}
+      </div>
+    </>
   );
 }

@@ -24,23 +24,36 @@ export function TopBar({ room, onLeave }: TopBarProps) {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 8,
+        flexShrink: 0,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span
-          className="toy-pill"
-          style={{ background: 'var(--brand-yellow)', fontSize: '0.9rem' }}
-        >
-          🎪 {room.code}
-        </span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        {room.phase === 'lobby' ? (
+          <span
+            className="toy-pill"
+            style={{ background: 'var(--brand-yellow)', fontSize: '0.85rem' }}
+          >
+            🎪 POP! PARTY
+          </span>
+        ) : (
+          <span
+            className="toy-pill"
+            style={{ background: 'var(--brand-yellow)', fontSize: '0.85rem' }}
+          >
+            🎪 {room.code}
+          </span>
+        )}
         {room.phase !== 'lobby' && room.phase !== 'final_podium' && (
-          <span className="toy-pill" style={{ background: 'var(--surface)' }}>
+          <span
+            className="toy-pill"
+            style={{ background: 'var(--surface)', fontWeight: 500 }}
+          >
             게임 {room.currentGameIndex + 1}/{room.totalGames} · {room.subRound + 1}/{room.subRoundsPerGame}R
           </span>
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <button
           type="button"
           className="toy-btn toy-btn-sm"
