@@ -65,6 +65,8 @@ const BOT_NAMES = ['모찌봇', '포포봇', '삐약봇', '젤리봇', '쿠키�
 const SUB_ROUNDS_PER_GAME = 3;
 // 연결이 끊긴 플레이어를 즉시 삭제하지 않고 재접속을 기다리는 유예 시간 (60초)
 const DISCONNECT_GRACE_MS = 60_000;
+// 방장이 끊겼을 때 다른 접속자에게 방장을 위임하기까지의 대기 시간 (10초)
+const HOST_TRANSFER_MS = 10_000;
 
 function isRecord(val: unknown): val is Record<string, unknown> {
   return typeof val === 'object' && val !== null && !Array.isArray(val);
@@ -80,6 +82,7 @@ interface RoomState extends ServerRoomContext {
   roundResults: RoundResultItem[];
   readyIds: Set<string>;
   disconnectTimers: Map<string, ReturnType<typeof setTimeout>>;
+  hostTransferTimer: ReturnType<typeof setTimeout> | null;
   tokenToPlayerId: Map<string, string>;
   playerIdToToken: Map<string, string>;
 }
@@ -194,6 +197,7 @@ export class RoomManager {
       timers: new Set(),
       intervals: new Set(),
       disconnectTimers: new Map(),
+      hostTransferTimer: null,
       tokenToPlayerId: new Map(),
       playerIdToToken: new Map(),
     };
@@ -295,6 +299,12 @@ export class RoomManager {
     if (pendingTimer) {
       clearTimeout(pendingTimer);
       room.disconnectTimers.delete(playerId);
+    }
+
+    // 방장이 제때 돌아왔으면 예약된 방장 위임 타이머 취소
+    if (room.hostId === playerId && room.hostTransferTimer) {
+      clearTimeout(room.hostTransferTimer);
+      room.hostTransferTimer = null;
     }
 
     // 같은 플레이어를 가리키던 이전 소켓 매핑 정리
@@ -593,6 +603,26 @@ export class RoomManager {
     }, DISCONNECT_GRACE_MS);
     room.disconnectTimers.set(info.playerId, graceTimer);
 
+    // 방장이 끊기면 진행이 막히지 않도록 10초 내 미복귀 시 접속 중인 다른 사람에게 위임
+    if (room.hostId === info.playerId) {
+      if (room.hostTransferTimer) clearTimeout(room.hostTransferTimer);
+      room.hostTransferTimer = setTimeout(() => {
+        room.hostTransferTimer = null;
+        if (!this.rooms.has(room.code)) return;
+        const curHost = room.players.find((p) => p.id === room.hostId);
+        if (!curHost || curHost.connected) return;
+        const nextHost = room.players.find(
+          (p) => !p.isBot && p.connected && p.id !== room.hostId
+        );
+        if (!nextHost) return;
+        room.hostId = nextHost.id;
+        for (const p of room.players) {
+          p.isHost = p.id === nextHost.id;
+        }
+        this.broadcast(room);
+      }, HOST_TRANSFER_MS);
+    }
+
     // 폭탄 돌리기 보유자가 끊겼다면 유예 시간 중 게임이 멈추지 않도록 즉시 인계
     if (room.phase === 'playing' && room.currentGameId === 'bomb_pass') {
       ENGINES.bomb_pass.onPlayerLeave?.(
@@ -639,6 +669,10 @@ export class RoomManager {
     const humansLeft = room.players.filter((p) => !p.isBot);
 
     if (humansLeft.length === 0) {
+      if (room.hostTransferTimer) {
+        clearTimeout(room.hostTransferTimer);
+        room.hostTransferTimer = null;
+      }
       for (const dt of room.disconnectTimers.values()) clearTimeout(dt);
       room.disconnectTimers.clear();
       this.clearTimers(room);
@@ -647,9 +681,15 @@ export class RoomManager {
     }
 
     if (room.hostId === playerId) {
+      if (room.hostTransferTimer) {
+        clearTimeout(room.hostTransferTimer);
+        room.hostTransferTimer = null;
+      }
       const nextHost = humansLeft.find((p) => p.connected) ?? humansLeft[0];
       room.hostId = nextHost.id;
-      nextHost.isHost = true;
+      for (const p of room.players) {
+        p.isHost = p.id === nextHost.id;
+      }
     }
 
     if (room.phase === 'playing' && room.currentGameId) {

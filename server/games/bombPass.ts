@@ -43,13 +43,9 @@ function scheduleBotTurn(
       onBroadcast();
       scheduleBotTurn(room, internal, onBroadcast);
     } else {
-      const connectedOthers = room.players.filter(
+      const others = room.players.filter(
         (p) => p.id !== holder.id && p.connected
       );
-      const others =
-        connectedOthers.length > 0
-          ? connectedOthers
-          : room.players.filter((p) => p.id !== holder.id);
       if (others.length === 0) return;
       const target = others[Math.floor(Math.random() * others.length)];
       passBombTo(room, internal, holder.id, target.id, onBroadcast);
@@ -67,7 +63,8 @@ function passBombTo(
 ) {
   if (internal.finished || internal.holderId !== fromId) return;
   if (targetId === fromId) return;
-  if (!room.players.some((p) => p.id === targetId)) return;
+  // 연결이 끊긴 플레이어에게는 폭탄을 넘길 수 없도록 차단
+  if (!room.players.some((p) => p.id === targetId && p.connected)) return;
 
   internal.passCounts[fromId] = (internal.passCounts[fromId] ?? 0) + 1;
   internal.holderId = targetId;

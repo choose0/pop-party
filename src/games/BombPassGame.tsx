@@ -135,7 +135,7 @@ export function BombPassGame({ room, playerId, onAction }: BombPassGameProps) {
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               {room.players
-                .filter((p) => p.id !== playerId)
+                .filter((p) => p.id !== playerId && p.connected)
                 .map((p) => (
                   <button
                     key={p.id}
