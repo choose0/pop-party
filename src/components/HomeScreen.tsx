@@ -4,6 +4,11 @@ import type { CreateRoomPayload, JoinRoomPayload } from '../../shared/types';
 import { sound } from '../utils/sound';
 import { CharacterAvatar } from './CharacterAvatar';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 interface HomeScreenProps {
   connected: boolean;
   error: string | null;
@@ -22,6 +27,8 @@ export function HomeScreen({
   const [character, setCharacter] = useState(CHARACTER_CHOICES[0]);
   const [roomCode, setRoomCode] = useState('');
   const [muted, setMuted] = useState(sound.muted);
+  const [installEvent, setInstallEvent] =
+    useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -30,7 +37,30 @@ export function HomeScreen({
       setRoomCode(code.toUpperCase().slice(0, 4));
       setTab('join');
     }
+
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallEvent(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstallEvent(null);
+
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
   }, []);
+
+  const handleInstallApp = async () => {
+    if (!installEvent) return;
+    sound.playPop();
+    await installEvent.prompt();
+    const res = await installEvent.userChoice;
+    if (res.outcome === 'accepted') {
+      setInstallEvent(null);
+    }
+  };
 
   const toggleMute = () => {
     const next = !muted;
@@ -57,14 +87,26 @@ export function HomeScreen({
 
   return (
     <form onSubmit={handleSubmit} className="app-shell">
-      {/* Top Row: Mute button only */}
+      {/* Top Row: Optional PWA Install + Mute button */}
       <header
         style={{
           display: 'flex',
           justifyContent: 'flex-end',
+          alignItems: 'center',
+          gap: 6,
           flexShrink: 0,
         }}
       >
+        {installEvent && (
+          <button
+            type="button"
+            className="toy-btn toy-btn-sm"
+            style={{ background: 'var(--brand-yellow)', fontSize: '0.82rem' }}
+            onClick={() => void handleInstallApp()}
+          >
+            📲 앱 설치
+          </button>
+        )}
         <button
           type="button"
           className="toy-btn toy-btn-sm"

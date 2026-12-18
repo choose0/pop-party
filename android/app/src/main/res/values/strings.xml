@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">POP! PARTY</string>
+    <string name="title_activity_main">POP! PARTY</string>
+    <string name="package_name">com.choose0.popparty</string>
+    <string name="custom_url_scheme">com.choose0.popparty</string>
+</resources>
