@@ -29,7 +29,7 @@ interface ColorInternal {
   finished: boolean;
 }
 
-const DURATION_MS = 20000;
+const DURATION_MS = 40000;
 const roomInternals = new WeakMap<ServerRoomContext, ColorInternal>();
 
 function randomNearHex(baseHex: string): string {
@@ -162,11 +162,24 @@ export const colorHunterEngine: MiniGameEngine = {
     state.submissions = { ...internal.submissions };
     onBroadcast();
 
-    if (state.submittedIds.length >= room.players.length) {
+    const activeCount = room.players.filter((p) => p.connected).length;
+    if (state.submittedIds.length >= activeCount) {
       const t = setTimeout(() => {
         finalizeColorHunter(room, onBroadcast, onFinish);
       }, 450);
       room.timers.add(t);
+    }
+  },
+
+  onPlayerLeave(room, _playerId, onBroadcast, onFinish) {
+    const internal = roomInternals.get(room);
+    if (!internal || internal.finished) return;
+    const activePlayers = room.players.filter((p) => p.connected);
+    if (
+      activePlayers.length > 0 &&
+      activePlayers.every((p) => Boolean(internal.submissions[p.id]))
+    ) {
+      finalizeColorHunter(room, onBroadcast, onFinish);
     }
   },
 

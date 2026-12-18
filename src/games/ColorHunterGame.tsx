@@ -25,7 +25,7 @@ export function ColorHunterGame({
 }: ColorHunterGameProps) {
   const state = room.gameState as ColorHunterState | null;
   const [pickedHex, setPickedHex] = useState('#FFFFFF');
-  const [leftSec, setLeftSec] = useState(20);
+  const [leftSec, setLeftSec] = useState(40);
   const [loadingPhoto, setLoadingPhoto] = useState(false);
 
   useEffect(() => {
