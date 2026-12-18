@@ -115,6 +115,19 @@ export function ColorHunterGame({
 
       {/* Capture / Pick Controls */}
       <div className="toy-card pop-in" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div
+          style={{
+            background: 'var(--brand-yellow-soft)',
+            borderRadius: 12,
+            padding: '7px 10px',
+            fontSize: '0.8rem',
+            fontWeight: 600,
+            textAlign: 'center',
+          }}
+        >
+          🎯 피사체가 사진 가운데에 오도록 찍어주세요! (중앙 최빈 색 추출)
+        </div>
+
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div

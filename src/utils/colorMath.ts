@@ -1,8 +1,8 @@
 export { computeColorSimilarity } from '../../shared/colorMath';
 
 /**
- * Extracts the average color from the central 40% region of an image file
- * using an offscreen HTML5 Canvas, returning a #RRGGBB hex string.
+ * 이미지 정중앙 40% 영역에서 최빈 색군(16단계 RGB 양자화 버킷 중
+ * 가장 픽셀 수가 많은 그룹의 평균색)을 추출해 #RRGGBB로 반환합니다.
  */
 export function extractDominantCenterHex(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -21,28 +21,54 @@ export function extractDominantCenterHex(file: File): Promise<string> {
           return;
         }
         ctx.drawImage(img, 0, 0, size, size);
-        // Sample center 40% box (approx 29..67)
+        // 정중앙 40% 영역 샘플링 (약 29..67)
         const start = Math.floor(size * 0.3);
         const span = Math.floor(size * 0.4);
         const data = ctx.getImageData(start, start, span, span).data;
 
-        let rSum = 0;
-        let gSum = 0;
-        let bSum = 0;
-        let count = 0;
+        const buckets = new Map<
+          number,
+          { count: number; rSum: number; gSum: number; bSum: number }
+        >();
+
         for (let i = 0; i < data.length; i += 4) {
-          rSum += data[i];
-          gSum += data[i + 1];
-          bSum += data[i + 2];
-          count += 1;
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          // RGB 각 채널을 16단계 버킷으로 묶어 최빈 색군 탐색
+          const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+          const bucket = buckets.get(key);
+          if (bucket) {
+            bucket.count += 1;
+            bucket.rSum += r;
+            bucket.gSum += g;
+            bucket.bSum += b;
+          } else {
+            buckets.set(key, { count: 1, rSum: r, gSum: g, bSum: b });
+          }
         }
-        const r = Math.round(rSum / count)
+
+        let dominant: { count: number; rSum: number; gSum: number; bSum: number } | null =
+          null;
+        for (const bucket of buckets.values()) {
+          if (!dominant || bucket.count > dominant.count) {
+            dominant = bucket;
+          }
+        }
+
+        if (!dominant) {
+          URL.revokeObjectURL(url);
+          resolve('#808080');
+          return;
+        }
+
+        const r = Math.round(dominant.rSum / dominant.count)
           .toString(16)
           .padStart(2, '0');
-        const g = Math.round(gSum / count)
+        const g = Math.round(dominant.gSum / dominant.count)
           .toString(16)
           .padStart(2, '0');
-        const b = Math.round(bSum / count)
+        const b = Math.round(dominant.bSum / dominant.count)
           .toString(16)
           .padStart(2, '0');
         URL.revokeObjectURL(url);

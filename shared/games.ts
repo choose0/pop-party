@@ -105,7 +105,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
     subtitle: '주변에서 비슷한 색을 찍어라!',
     emoji: '📸',
     accentColor: '#FFD23F',
-    howToPlay: '제시된 목표 색깔과 가장 비슷한 색을\n사진으로 찍거나 골라 제출하세요!',
+    howToPlay: '피사체가 사진 가운데에 오도록 찍어\n목표 색과 가장 비슷한 색을 제출하세요!',
   },
   unique_number: {
     id: 'unique_number',
