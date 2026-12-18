@@ -54,17 +54,32 @@ body,
 
 .toy-card {
   background: var(--surface);
-  border: 2.5px solid var(--ink);
+  border: 2px solid var(--ink);
   border-radius: 22px;
-  box-shadow: 0 5px 0 var(--ink);
+  box-shadow: 0 4px 14px rgba(28, 27, 41, 0.08);
   padding: 18px;
+}
+
+.stage-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.stage-inner {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
 }
 
 .toy-btn {
   appearance: none;
   border: 2.5px solid var(--ink);
   border-radius: 18px;
-  box-shadow: 0 5px 0 var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
   padding: 14px 20px;
   font-family: 'Jua', 'Noto Sans KR', sans-serif;
   font-size: 1.15rem;
@@ -80,7 +95,7 @@ body,
 }
 
 .toy-btn:active:not(:disabled) {
-  transform: translateY(3px);
+  transform: translateY(2px);
   box-shadow: 0 2px 0 var(--ink);
 }
 
@@ -91,15 +106,16 @@ body,
 
 .toy-btn-sm {
   padding: 8px 14px;
+  border: 2px solid var(--ink);
   border-radius: 14px;
-  box-shadow: 0 3.5px 0 var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
   font-size: 0.95rem;
   width: auto;
 }
 
 .toy-btn-sm:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 1.5px 0 var(--ink);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
 }
 
 .toy-input {
@@ -124,13 +140,13 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 2px solid var(--ink);
+  border: 1.5px solid rgba(28, 27, 41, 0.25);
   border-radius: 999px;
   padding: 5px 12px;
   font-weight: 800;
   font-size: 0.85rem;
   background: var(--surface);
-  box-shadow: 0 2.5px 0 var(--ink);
+  box-shadow: none;
 }
 
 .pop-in {

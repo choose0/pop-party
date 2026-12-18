@@ -96,8 +96,7 @@ export function CelebQuizGame({ room, playerId, onAction }: CelebQuizGameProps) 
               height: 190,
               objectFit: 'cover',
               borderRadius: 18,
-              border: '3px solid var(--ink)',
-              boxShadow: '0 4px 0 var(--ink)',
+              border: '2px solid var(--ink)',
               background: 'var(--surface-muted)',
             }}
           />

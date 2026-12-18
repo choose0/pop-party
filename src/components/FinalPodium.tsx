@@ -47,11 +47,10 @@ export function FinalPodium({ room, playerId, onPlayAgain }: FinalPodiumProps) {
               alignItems: 'center',
               gap: 10,
               background: '#FFFFFF',
-              border: '3px solid #1A1A2E',
+              border: '2px solid var(--ink)',
               borderRadius: 999,
               padding: '8px 18px',
               marginTop: 6,
-              boxShadow: '0 4px 0 #1A1A2E',
             }}
           >
             <CharacterAvatar avatar={winner.avatar} color={winner.color} size={42} />

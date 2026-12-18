@@ -38,21 +38,26 @@ export function LobbyScreen({
   useEffect(() => {
     let active = true;
     async function loadHostUrl() {
-      let base = window.location.origin;
-      try {
-        const res = await fetch('/api/host-info');
-        if (res.ok) {
-          const data = (await res.json()) as { lanUrl?: string };
-          if (
-            data.lanUrl &&
-            (window.location.hostname === 'localhost' ||
-              window.location.hostname === '127.0.0.1')
-          ) {
-            base = data.lanUrl;
+      const envServerUrl = import.meta.env.VITE_SERVER_URL as string | undefined;
+      let base = envServerUrl
+        ? envServerUrl.replace(/\/$/, '')
+        : window.location.origin;
+      if (!envServerUrl) {
+        try {
+          const res = await fetch('/api/host-info');
+          if (res.ok) {
+            const data = (await res.json()) as { lanUrl?: string };
+            if (
+              data.lanUrl &&
+              (window.location.hostname === 'localhost' ||
+                window.location.hostname === '127.0.0.1')
+            ) {
+              base = data.lanUrl;
+            }
           }
+        } catch {
+          // Fallback to current origin
         }
-      } catch {
-        // Fallback to current origin
       }
       const url = `${base}/?room=${room.code}`;
       if (!active) return;
@@ -128,10 +133,9 @@ export function LobbyScreen({
             fontSize: '2.8rem',
             letterSpacing: 10,
             background: 'var(--brand-yellow)',
-            border: '2.5px solid var(--ink)',
+            border: '2px solid var(--ink)',
             borderRadius: 18,
             padding: '6px 22px',
-            boxShadow: '0 4px 0 var(--ink)',
           }}
         >
           {room.code}

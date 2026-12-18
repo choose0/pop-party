@@ -106,8 +106,7 @@ export function ColorHunterGame({
             height: 72,
             borderRadius: 20,
             background: state.targetHex,
-            border: '3px solid #1A1A2E',
-            boxShadow: '0 4px 0 #1A1A2E',
+            border: '2px solid var(--ink)',
             flexShrink: 0,
           }}
         />

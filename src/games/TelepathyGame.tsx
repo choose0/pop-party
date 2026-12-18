@@ -215,10 +215,9 @@ export function TelepathyGame({ room, playerId, onAction }: TelepathyGameProps) 
                 display: 'inline-block',
                 fontSize: '2.4rem',
                 background: 'var(--brand-yellow)',
-                border: '2.5px solid var(--ink)',
+                border: '2px solid var(--ink)',
                 borderRadius: 18,
                 padding: '4px 22px',
-                boxShadow: '0 4px 0 var(--ink)',
               }}
             >
               {submitted ? myChoice : sliderVal}

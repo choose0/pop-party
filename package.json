@@ -10,10 +10,13 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
     "build": "vite build",
+    "build:android": "vite build --mode android && npx cap sync android",
     "start": "tsx server/index.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "canvas-confetti": "^1.9.3",
     "express": "^5.1.0",
     "qrcode": "^1.5.4",
@@ -24,6 +27,7 @@
     "tsx": "^4.20.3"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/express": "^5.0.3",
     "@types/qrcode": "^1.5.5",
