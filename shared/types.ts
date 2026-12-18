@@ -194,7 +194,10 @@ export interface TargetQuizState {
 export interface MiniLiarState {
   stage: 'hint' | 'vote' | 'done';
   words: Record<string, string>;
-  hints: Record<string, string>;
+  turnOrder: string[];
+  currentTurnId: string | null;
+  turnEndsAt: number | null;
+  hints: Array<{ playerId: string; text: string }>;
   votedIds: string[];
   liarId?: string;
 }

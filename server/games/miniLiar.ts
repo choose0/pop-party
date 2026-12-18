@@ -12,13 +12,16 @@ interface LiarInternal {
   liarId: string;
   stage: 'hint' | 'vote' | 'done';
   words: Record<string, string>;
-  hints: Record<string, string>;
+  turnOrder: string[];
+  turnIndex: number;
+  hints: Array<{ playerId: string; text: string }>;
   votes: Record<string, string>;
+  turnTimer: ReturnType<typeof setTimeout> | null;
   finished: boolean;
 }
 
-const HINT_MS = 12000;
-const VOTE_MS = 10000;
+const TURN_MS = 10000;
+const VOTE_MS = 12000;
 const roomInternals = new WeakMap<ServerRoomContext, LiarInternal>();
 
 function pickPair(room: ServerRoomContext): LiarPair {
@@ -29,6 +32,68 @@ function pickPair(room: ServerRoomContext): LiarPair {
   return picked;
 }
 
+function startHintTurn(
+  room: ServerRoomContext,
+  onBroadcast: BroadcastFn,
+  onFinish: FinishRoundFn
+) {
+  const internal = roomInternals.get(room);
+  if (!internal || internal.finished || internal.stage !== 'hint') return;
+
+  if (internal.turnTimer) {
+    clearTimeout(internal.turnTimer);
+    internal.turnTimer = null;
+  }
+
+  if (internal.turnIndex >= internal.turnOrder.length) {
+    startVoteStage(room, onBroadcast, onFinish);
+    return;
+  }
+
+  const currentId = internal.turnOrder[internal.turnIndex];
+  const turnEndsAt = Date.now() + TURN_MS;
+  room.phaseEndsAt = turnEndsAt;
+
+  const state = room.gameState as MiniLiarState;
+  state.currentTurnId = currentId;
+  state.turnEndsAt = turnEndsAt;
+  state.hints = [...internal.hints];
+  onBroadcast();
+
+  const speaker = room.players.find((p) => p.id === currentId);
+  if (speaker?.isBot) {
+    const delay = 1400 + Math.floor(Math.random() * 1400);
+    const bt = setTimeout(() => {
+      if (internal.finished || internal.stage !== 'hint') return;
+      const pool =
+        currentId === internal.liarId
+          ? internal.pair.liarHints
+          : internal.pair.citizenHints;
+      const unusedHints = pool.filter(
+        (h) => !internal.hints.some((existing) => existing.text === h)
+      );
+      const candidates = unusedHints.length > 0 ? unusedHints : pool;
+      const text = candidates[Math.floor(Math.random() * candidates.length)];
+      miniLiarEngine.handleAction(
+        room,
+        currentId,
+        { type: 'liar_hint', text },
+        onBroadcast,
+        onFinish
+      );
+    }, delay);
+    room.timers.add(bt);
+  }
+
+  internal.turnTimer = setTimeout(() => {
+    if (internal.finished || internal.stage !== 'hint') return;
+    internal.hints.push({ playerId: currentId, text: '(시간 초과)' });
+    internal.turnIndex += 1;
+    startHintTurn(room, onBroadcast, onFinish);
+  }, TURN_MS);
+  room.timers.add(internal.turnTimer);
+}
+
 function startVoteStage(
   room: ServerRoomContext,
   onBroadcast: BroadcastFn,
@@ -37,10 +102,9 @@ function startVoteStage(
   const internal = roomInternals.get(room);
   if (!internal || internal.finished || internal.stage !== 'hint') return;
 
-  for (const p of room.players) {
-    if (!internal.hints[p.id]) {
-      internal.hints[p.id] = '(힌트 미입력)';
-    }
+  if (internal.turnTimer) {
+    clearTimeout(internal.turnTimer);
+    internal.turnTimer = null;
   }
 
   internal.stage = 'vote';
@@ -48,10 +112,11 @@ function startVoteStage(
 
   const state = room.gameState as MiniLiarState;
   state.stage = 'vote';
-  state.hints = { ...internal.hints };
+  state.currentTurnId = null;
+  state.turnEndsAt = null;
+  state.hints = [...internal.hints];
   onBroadcast();
 
-  // Bots vote
   for (const p of room.players) {
     if (!p.isBot) continue;
     const delay = 1400 + Math.floor(Math.random() * 3200);
@@ -59,7 +124,6 @@ function startVoteStage(
       if (internal.finished || internal.stage !== 'vote') return;
       const candidates = room.players.filter((x) => x.id !== p.id);
       if (candidates.length === 0) return;
-      // Slight bias toward voting the actual liar if bot is citizen
       const target =
         p.id !== internal.liarId && Math.random() < 0.45
           ? room.players.find((x) => x.id === internal.liarId) ?? candidates[0]
@@ -91,12 +155,15 @@ function finalizeLiar(
   if (!internal || internal.finished) return;
   internal.finished = true;
   internal.stage = 'done';
+  if (internal.turnTimer) {
+    clearTimeout(internal.turnTimer);
+    internal.turnTimer = null;
+  }
 
   const state = room.gameState as MiniLiarState;
   state.stage = 'done';
   state.liarId = internal.liarId;
 
-  // Tally votes
   const voteCounts: Record<string, number> = {};
   for (const targetId of Object.values(internal.votes)) {
     voteCounts[targetId] = (voteCounts[targetId] ?? 0) + 1;
@@ -149,49 +216,38 @@ export const miniLiarEngine: MiniGameEngine = {
       words[p.id] = p.id === liar.id ? pair.liar : pair.citizen;
     }
 
+    // Randomize speaking order
+    const turnOrder = room.players.map((p) => p.id);
+    for (let i = turnOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [turnOrder[i], turnOrder[j]] = [turnOrder[j], turnOrder[i]];
+    }
+
     const internal: LiarInternal = {
       pair,
       liarId: liar.id,
       stage: 'hint',
       words,
-      hints: {},
+      turnOrder,
+      turnIndex: 0,
+      hints: [],
       votes: {},
+      turnTimer: null,
       finished: false,
     };
     roomInternals.set(room, internal);
-    room.phaseEndsAt = Date.now() + HINT_MS;
 
     const publicState: MiniLiarState = {
       stage: 'hint',
       words,
-      hints: {},
+      turnOrder,
+      currentTurnId: turnOrder[0] ?? null,
+      turnEndsAt: Date.now() + TURN_MS,
+      hints: [],
       votedIds: [],
     };
     room.gameState = publicState;
-    onBroadcast();
-
-    for (const p of room.players) {
-      if (!p.isBot) continue;
-      const delay = 1500 + Math.floor(Math.random() * 3500);
-      const bt = setTimeout(() => {
-        if (internal.finished || internal.stage !== 'hint') return;
-        const pool = p.id === liar.id ? pair.liarHints : pair.citizenHints;
-        const text = pool[Math.floor(Math.random() * pool.length)];
-        this.handleAction(
-          room,
-          p.id,
-          { type: 'liar_hint', text },
-          onBroadcast,
-          onFinish
-        );
-      }, delay);
-      room.timers.add(bt);
-    }
-
-    const hintTimer = setTimeout(() => {
-      startVoteStage(room, onBroadcast, onFinish);
-    }, HINT_MS);
-    room.timers.add(hintTimer);
+    startHintTurn(room, onBroadcast, onFinish);
   },
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
@@ -199,18 +255,12 @@ export const miniLiarEngine: MiniGameEngine = {
     if (!internal || internal.finished) return;
 
     if (action.type === 'liar_hint' && internal.stage === 'hint') {
-      if (internal.hints[playerId]) return;
+      const currentId = internal.turnOrder[internal.turnIndex];
+      if (playerId !== currentId) return;
       const clean = (action.text || '').trim().slice(0, 24) || '비밀~';
-      internal.hints[playerId] = clean;
-      (room.gameState as MiniLiarState).hints = { ...internal.hints };
-      onBroadcast();
-
-      if (Object.keys(internal.hints).length >= room.players.length) {
-        const t = setTimeout(() => {
-          startVoteStage(room, onBroadcast, onFinish);
-        }, 400);
-        room.timers.add(t);
-      }
+      internal.hints.push({ playerId, text: clean });
+      internal.turnIndex += 1;
+      startHintTurn(room, onBroadcast, onFinish);
       return;
     }
 
@@ -231,6 +281,8 @@ export const miniLiarEngine: MiniGameEngine = {
   },
 
   cleanup(room) {
+    const internal = roomInternals.get(room);
+    if (internal?.turnTimer) clearTimeout(internal.turnTimer);
     roomInternals.delete(room);
   },
 };
