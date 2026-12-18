@@ -29,6 +29,7 @@ import { usePartySocket } from './hooks/usePartySocket';
 export function App() {
   const {
     connected,
+    reconnecting,
     playerId,
     room,
     error,
@@ -60,6 +61,19 @@ export function App() {
   return (
     <div className="app-shell">
       <TopBar room={room} onLeave={leaveRoom} />
+
+      {(!connected || reconnecting) && (
+        <div
+          className="toy-pill"
+          style={{
+            background: 'var(--brand-yellow)',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
+          🔄 서버에 재연결 중...
+        </div>
+      )}
 
       <main className="stage-body">
           {room.phase === 'lobby' && (

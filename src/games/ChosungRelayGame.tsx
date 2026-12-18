@@ -5,6 +5,7 @@ import type {
   RoomSnapshot,
 } from '../../shared/types';
 import { CharacterAvatar } from '../components/CharacterAvatar';
+import { getServerNow } from '../utils/serverTime';
 import { sound, vibrate } from '../utils/sound';
 
 interface ChosungRelayGameProps {
@@ -29,7 +30,7 @@ export function ChosungRelayGame({
   useEffect(() => {
     const iv = setInterval(() => {
       if (!state?.turnEndsAt) return;
-      setLeftSec(Math.max(0, Math.ceil((state.turnEndsAt - Date.now()) / 1000)));
+      setLeftSec(Math.max(0, Math.ceil((state.turnEndsAt - getServerNow()) / 1000)));
     }, 150);
     return () => clearInterval(iv);
   }, [state?.turnEndsAt]);

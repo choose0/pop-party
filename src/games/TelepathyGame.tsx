@@ -5,6 +5,7 @@ import type {
   TelepathyState,
 } from '../../shared/types';
 import { CharacterAvatar } from '../components/CharacterAvatar';
+import { getServerNow } from '../utils/serverTime';
 import { sound, vibrate } from '../utils/sound';
 
 interface TelepathyGameProps {
@@ -31,7 +32,7 @@ export function TelepathyGame({ room, playerId, onAction }: TelepathyGameProps) 
   useEffect(() => {
     const iv = setInterval(() => {
       if (!room.phaseEndsAt) return;
-      setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - Date.now()) / 1000)));
+      setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - getServerNow()) / 1000)));
     }, 200);
     return () => clearInterval(iv);
   }, [room.phaseEndsAt]);

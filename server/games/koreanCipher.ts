@@ -125,11 +125,12 @@ export const koreanCipherEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
     if (action.type !== 'korean_cipher_guess') return;
+    if (typeof action.text !== 'string') return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
     if (internal.solvedOrder.some((s) => s.playerId === playerId)) return;
 
-    const norm = normalizeKo(action.text || '');
+    const norm = normalizeKo(action.text);
     const isCorrect = internal.item.accepted.some(
       (acc) => normalizeKo(acc) === norm
     );

@@ -10,7 +10,7 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
     "build": "vite build",
-    "build:android": "vite build --mode android && npx cap sync android",
+    "build:android": "vite build --mode android --outDir dist-android && npx cap sync android",
     "start": "tsx server/index.ts",
     "typecheck": "tsc --noEmit"
   },

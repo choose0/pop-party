@@ -255,9 +255,10 @@ export const miniLiarEngine: MiniGameEngine = {
     if (!internal || internal.finished) return;
 
     if (action.type === 'liar_hint' && internal.stage === 'hint') {
+      if (typeof action.text !== 'string') return;
       const currentId = internal.turnOrder[internal.turnIndex];
       if (playerId !== currentId) return;
-      const clean = (action.text || '').trim().slice(0, 24) || '비밀~';
+      const clean = action.text.trim().slice(0, 24) || '비밀~';
       internal.hints.push({ playerId, text: clean });
       internal.turnIndex += 1;
       startHintTurn(room, onBroadcast, onFinish);
@@ -265,6 +266,7 @@ export const miniLiarEngine: MiniGameEngine = {
     }
 
     if (action.type === 'liar_vote' && internal.stage === 'vote') {
+      if (typeof action.targetId !== 'string') return;
       if (internal.votes[playerId]) return;
       if (action.targetId === playerId) return;
       internal.votes[playerId] = action.targetId;
@@ -276,6 +278,44 @@ export const miniLiarEngine: MiniGameEngine = {
           finalizeLiar(room, onBroadcast, onFinish);
         }, 400);
         room.timers.add(t);
+      }
+    }
+  },
+
+  onPlayerLeave(room, playerId, onBroadcast, onFinish) {
+    const internal = roomInternals.get(room);
+    if (!internal || internal.finished) return;
+
+    // 라이어가 나가면 즉시 라운드 종료
+    if (playerId === internal.liarId) {
+      finalizeLiar(room, onBroadcast, onFinish);
+      return;
+    }
+
+    if (internal.stage === 'hint') {
+      const idx = internal.turnOrder.indexOf(playerId);
+      if (idx === -1) return;
+      const wasCurrentTurn = idx === internal.turnIndex;
+      internal.turnOrder.splice(idx, 1);
+      if (idx < internal.turnIndex) {
+        internal.turnIndex = Math.max(0, internal.turnIndex - 1);
+      }
+      (room.gameState as MiniLiarState).turnOrder = [...internal.turnOrder];
+      if (wasCurrentTurn) {
+        startHintTurn(room, onBroadcast, onFinish);
+      } else {
+        onBroadcast();
+      }
+      return;
+    }
+
+    if (internal.stage === 'vote') {
+      const activeCount = room.players.filter((p) => p.connected).length;
+      const votedActiveCount = room.players.filter(
+        (p) => p.connected && Boolean(internal.votes[p.id])
+      ).length;
+      if (activeCount > 0 && votedActiveCount >= activeCount) {
+        finalizeLiar(room, onBroadcast, onFinish);
       }
     }
   },

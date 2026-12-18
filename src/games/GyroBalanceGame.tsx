@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type {
   GameActionPayload,
   GyroBalanceState,
   RoomSnapshot,
 } from '../../shared/types';
 import { CharacterAvatar } from '../components/CharacterAvatar';
+import { getServerNow } from '../utils/serverTime';
 
 interface GyroBalanceGameProps {
   room: RoomSnapshot;
@@ -20,11 +21,12 @@ export function GyroBalanceGame({
   const state = room.gameState as GyroBalanceState | null;
   const [leftSec, setLeftSec] = useState(12);
   const [btnTilt, setBtnTilt] = useState(0);
+  const pressingBtnRef = useRef(false);
 
   useEffect(() => {
     const iv = setInterval(() => {
       if (!room.phaseEndsAt) return;
-      setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - Date.now()) / 1000)));
+      setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - getServerNow()) / 1000)));
     }, 150);
     return () => clearInterval(iv);
   }, [room.phaseEndsAt]);
@@ -32,6 +34,8 @@ export function GyroBalanceGame({
   useEffect(() => {
     let lastSent = 0;
     const handleOrient = (e: DeviceOrientationEvent) => {
+      // 좌우 버튼을 누르고 있는 동안에는 센서 값이 버튼 입력을 덮어쓰지 않도록 무시
+      if (pressingBtnRef.current) return;
       if (e.gamma === null) return;
       const now = Date.now();
       if (now - lastSent < 80) return;
@@ -56,6 +60,7 @@ export function GyroBalanceGame({
   const pct = Math.max(0, Math.min(100, (myState.pos + 100) / 2));
 
   const setTilt = (val: number) => {
+    pressingBtnRef.current = val !== 0;
     setBtnTilt(val);
     onAction({ type: 'gyro_tilt', tilt: val });
   };
@@ -151,6 +156,7 @@ export function GyroBalanceGame({
           onPointerDown={() => setTilt(-1)}
           onPointerUp={() => setTilt(0)}
           onPointerLeave={() => setTilt(0)}
+          onPointerCancel={() => setTilt(0)}
           style={{
             background: btnTilt < 0 ? 'var(--brand-yellow)' : 'var(--surface)',
             fontSize: '1.3rem',
@@ -166,6 +172,7 @@ export function GyroBalanceGame({
           onPointerDown={() => setTilt(1)}
           onPointerUp={() => setTilt(0)}
           onPointerLeave={() => setTilt(0)}
+          onPointerCancel={() => setTilt(0)}
           style={{
             background: btnTilt > 0 ? 'var(--brand-yellow)' : 'var(--surface)',
             fontSize: '1.3rem',

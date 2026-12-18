@@ -295,12 +295,14 @@ export interface RoomSnapshot {
   roundResults: RoundResultItem[];
   readyIds: string[];
   phaseEndsAt: number | null;
+  serverNow: number;
 }
 
 export interface CreateRoomPayload {
   name: string;
   avatar: string;
   color: string;
+  token?: string;
 }
 
 export interface JoinRoomPayload {
@@ -308,6 +310,12 @@ export interface JoinRoomPayload {
   name: string;
   avatar: string;
   color: string;
+  token?: string;
+}
+
+export interface RejoinRoomPayload {
+  code: string;
+  token: string;
 }
 
 export type GameActionPayload =

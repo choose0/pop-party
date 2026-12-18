@@ -5,6 +5,7 @@ import type {
   RoomSnapshot,
 } from '../../shared/types';
 import { CharacterAvatar } from '../components/CharacterAvatar';
+import { getServerNow } from '../utils/serverTime';
 import { sound, vibrate } from '../utils/sound';
 
 interface QuickDrawGameProps {
@@ -27,7 +28,7 @@ export function QuickDrawGame({ room, playerId, onAction }: QuickDrawGameProps) 
   useEffect(() => {
     const iv = setInterval(() => {
       if (!room.phaseEndsAt) return;
-      setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - Date.now()) / 1000)));
+      setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - getServerNow()) / 1000)));
     }, 150);
     return () => clearInterval(iv);
   }, [room.phaseEndsAt]);
@@ -104,12 +105,22 @@ export function QuickDrawGame({ room, playerId, onAction }: QuickDrawGameProps) 
   const finishStroke = () => {
     if (!isDrawer || !drawingRef.current) return;
     drawingRef.current = false;
-    if (currentPtsRef.current.length > 0) {
-      onAction({
-        type: 'draw_stroke',
-        points: currentPtsRef.current,
-        color: penColor,
-      });
+    const pts = currentPtsRef.current;
+    if (pts.length > 0) {
+      // 서버의 획당 120점 상한에 맞춰 긴 획은 연결점 1개를 겹쳐 분할 전송
+      const CHUNK = 120;
+      const STEP = CHUNK - 1;
+      for (let i = 0; i < pts.length; i += STEP) {
+        const chunk = pts.slice(i, i + CHUNK);
+        if (chunk.length > 0) {
+          onAction({
+            type: 'draw_stroke',
+            points: chunk,
+            color: penColor,
+          });
+        }
+        if (i + CHUNK >= pts.length) break;
+      }
     }
     currentPtsRef.current = [];
   };

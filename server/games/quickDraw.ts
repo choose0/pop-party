@@ -176,10 +176,24 @@ export const quickDrawEngine: MiniGameEngine = {
     const state = room.gameState as QuickDrawState;
 
     if (action.type === 'draw_stroke' && playerId === internal.drawerId) {
-      if (action.points.length > 0) {
+      if (!Array.isArray(action.points)) return;
+      const safePoints = action.points
+        .filter(
+          (pt): pt is [number, number] =>
+            Array.isArray(pt) &&
+            pt.length >= 2 &&
+            typeof pt[0] === 'number' &&
+            Number.isFinite(pt[0]) &&
+            typeof pt[1] === 'number' &&
+            Number.isFinite(pt[1])
+        )
+        .slice(0, 120);
+      const safeColor =
+        typeof action.color === 'string' ? action.color : '#1A1A2E';
+      if (safePoints.length > 0) {
         internal.strokes.push({
-          points: action.points.slice(0, 120),
-          color: action.color,
+          points: safePoints,
+          color: safeColor,
         });
         state.strokes = [...internal.strokes];
         onBroadcast();
@@ -195,6 +209,7 @@ export const quickDrawEngine: MiniGameEngine = {
     }
 
     if (action.type === 'draw_guess' && playerId !== internal.drawerId) {
+      if (typeof action.word !== 'string') return;
       if (internal.guesses[playerId]) return;
       internal.guesses[playerId] = {
         word: action.word,
@@ -213,6 +228,27 @@ export const quickDrawEngine: MiniGameEngine = {
         }, 450);
         room.timers.add(t);
       }
+    }
+  },
+
+  onPlayerLeave(room, playerId, onBroadcast, onFinish) {
+    const internal = roomInternals.get(room);
+    if (!internal || internal.finished) return;
+
+    // 출제자가 나가면 즉시 라운드 종료
+    if (playerId === internal.drawerId) {
+      finalizeQuickDraw(room, onBroadcast, onFinish);
+      return;
+    }
+
+    const remainingGuessers = room.players.filter(
+      (p) => p.id !== internal.drawerId && p.connected
+    );
+    const allAnswered =
+      remainingGuessers.length === 0 ||
+      remainingGuessers.every((p) => Boolean(internal.guesses[p.id]));
+    if (allAnswered) {
+      finalizeQuickDraw(room, onBroadcast, onFinish);
     }
   },
 

@@ -142,9 +142,10 @@ export const gyroBalanceEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action) {
     if (action.type !== 'gyro_tilt') return;
+    if (typeof action.tilt !== 'number' || !Number.isFinite(action.tilt)) return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
-    const safeTilt = Math.max(-1, Math.min(1, Number(action.tilt) || 0));
+    const safeTilt = Math.max(-1, Math.min(1, action.tilt));
     internal.tilts[playerId] = safeTilt;
   },
 

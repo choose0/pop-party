@@ -61,25 +61,42 @@ function finalizeRelay(
   internal.finished = true;
   if (internal.turnTimer) clearTimeout(internal.turnTimer);
 
-  // Survivors rank highest, then reverse elimination order
-  const orderIds = [
-    ...internal.aliveIds,
-    ...[...internal.eliminatedIds].reverse(),
-  ];
+  const countWords = (pid: string) =>
+    internal.usedWords.filter((u) => u.playerId === pid).length;
+
+  // 생존자는 성공 단어 수 내림차순으로 정렬하고 동률은 같은 순위/점수 부여
+  const sortedSurvivors = [...internal.aliveIds].sort(
+    (a, b) => countWords(b) - countWords(a)
+  );
+  const reversedEliminated = [...internal.eliminatedIds].reverse();
 
   const rankPoints = [200, 140, 90, 50];
-  const results: RoundResultItem[] = orderIds.map((pid, idx) => {
-    const wordCount = internal.usedWords.filter((u) => u.playerId === pid).length;
-    const isSurvivor = internal.aliveIds.includes(pid);
-    return {
+  const results: RoundResultItem[] = [];
+
+  let currentRank = 1;
+  sortedSurvivors.forEach((pid, idx) => {
+    const wordCount = countWords(pid);
+    if (idx > 0 && wordCount < countWords(sortedSurvivors[idx - 1])) {
+      currentRank = idx + 1;
+    }
+    results.push({
       playerId: pid,
-      delta: rankPoints[idx] ?? 30,
-      detail: isSurvivor
-        ? `최후 생존! (${wordCount}단어 성공)`
-        : `${idx + 1}위 탈락 (${wordCount}단어 성공)`,
-      badge: idx === 0 ? '최후의 1인!' : undefined,
-      rank: idx + 1,
-    };
+      delta: rankPoints[currentRank - 1] ?? 30,
+      detail: `최후 생존! (${wordCount}단어 성공)`,
+      badge: currentRank === 1 ? '최후의 1인!' : undefined,
+      rank: currentRank,
+    });
+  });
+
+  reversedEliminated.forEach((pid, idx) => {
+    const rank = sortedSurvivors.length + idx + 1;
+    const wordCount = countWords(pid);
+    results.push({
+      playerId: pid,
+      delta: rankPoints[rank - 1] ?? 30,
+      detail: `${rank}위 탈락 (${wordCount}단어 성공)`,
+      rank,
+    });
   });
 
   onBroadcast();
@@ -183,13 +200,14 @@ export const chosungRelayEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
     if (action.type !== 'chosung_word') return;
+    if (typeof action.word !== 'string') return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
 
     const currentId = internal.aliveIds[internal.turnIndex];
     if (playerId !== currentId) return;
 
-    const word = (action.word || '').trim();
+    const word = action.word.trim();
     const state = room.gameState as ChosungRelayState;
 
     if (word.length !== 2) {
@@ -214,6 +232,29 @@ export const chosungRelayEngine: MiniGameEngine = {
     internal.usedWords.push({ playerId, word });
     internal.turnIndex = (internal.turnIndex + 1) % internal.aliveIds.length;
     startNextTurn(room, onBroadcast, onFinish);
+  },
+
+  onPlayerLeave(room, playerId, onBroadcast, onFinish) {
+    const internal = roomInternals.get(room);
+    if (!internal || internal.finished) return;
+    const idx = internal.aliveIds.indexOf(playerId);
+    if (idx === -1) return;
+
+    const wasCurrentTurn = idx === internal.turnIndex;
+    internal.aliveIds.splice(idx, 1);
+    internal.eliminatedIds.push(playerId);
+    if (idx < internal.turnIndex) {
+      internal.turnIndex = Math.max(0, internal.turnIndex - 1);
+    }
+
+    if (wasCurrentTurn || internal.aliveIds.length <= 1) {
+      startNextTurn(room, onBroadcast, onFinish);
+    } else {
+      const state = room.gameState as ChosungRelayState;
+      state.aliveIds = [...internal.aliveIds];
+      state.eliminatedIds = [...internal.eliminatedIds];
+      onBroadcast();
+    }
   },
 
   cleanup(room) {

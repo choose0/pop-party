@@ -43,7 +43,13 @@ function scheduleBotTurn(
       onBroadcast();
       scheduleBotTurn(room, internal, onBroadcast);
     } else {
-      const others = room.players.filter((p) => p.id !== holder.id);
+      const connectedOthers = room.players.filter(
+        (p) => p.id !== holder.id && p.connected
+      );
+      const others =
+        connectedOthers.length > 0
+          ? connectedOthers
+          : room.players.filter((p) => p.id !== holder.id);
       if (others.length === 0) return;
       const target = others[Math.floor(Math.random() * others.length)];
       passBombTo(room, internal, holder.id, target.id, onBroadcast);
@@ -165,6 +171,7 @@ export const bombPassEngine: MiniGameEngine = {
     if (internal.holderId !== playerId) return;
 
     if (action.type === 'bomb_mission_step') {
+      if (typeof action.arrow !== 'string') return;
       const expected = internal.missionSeq[internal.missionProgress];
       if (action.arrow === expected) {
         internal.missionProgress += 1;
@@ -175,10 +182,45 @@ export const bombPassEngine: MiniGameEngine = {
         internal.missionProgress;
       onBroadcast();
     } else if (action.type === 'bomb_pass_to') {
+      if (typeof action.targetId !== 'string') return;
       if (internal.missionProgress >= internal.missionSeq.length) {
         passBombTo(room, internal, playerId, action.targetId, onBroadcast);
       }
     }
+  },
+
+  onPlayerLeave(room, playerId, onBroadcast, onFinish) {
+    const internal = roomInternals.get(room);
+    if (!internal || internal.finished) return;
+    if (internal.holderId !== playerId) return;
+
+    // 폭탄 보유자가 나가거나 끊겼을 때 남은 접속자 중 한 명에게 즉시 넘김
+    const connectedCandidates = room.players.filter(
+      (p) => p.id !== playerId && p.connected
+    );
+    const candidates =
+      connectedCandidates.length > 0
+        ? connectedCandidates
+        : room.players.filter((p) => p.id !== playerId);
+
+    if (candidates.length === 0) {
+      explodeBomb(room, onBroadcast, onFinish);
+      return;
+    }
+
+    const nextHolder =
+      candidates[Math.floor(Math.random() * candidates.length)];
+    internal.holderId = nextHolder.id;
+    internal.missionSeq = randomMission();
+    internal.missionProgress = 0;
+
+    const state = room.gameState as BombPassState;
+    state.holderId = internal.holderId;
+    state.missionSeq = internal.missionSeq;
+    state.missionProgress = 0;
+    onBroadcast();
+
+    scheduleBotTurn(room, internal, onBroadcast);
   },
 
   cleanup(room) {

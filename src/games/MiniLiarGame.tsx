@@ -5,6 +5,7 @@ import type {
   RoomSnapshot,
 } from '../../shared/types';
 import { CharacterAvatar } from '../components/CharacterAvatar';
+import { getServerNow } from '../utils/serverTime';
 import { sound, vibrate } from '../utils/sound';
 
 interface MiniLiarGameProps {
@@ -28,7 +29,7 @@ export function MiniLiarGame({ room, playerId, onAction }: MiniLiarGameProps) {
       const target =
         state?.stage === 'hint' ? state.turnEndsAt : room.phaseEndsAt;
       if (!target) return;
-      setLeftSec(Math.max(0, Math.ceil((target - Date.now()) / 1000)));
+      setLeftSec(Math.max(0, Math.ceil((target - getServerNow()) / 1000)));
     }, 150);
     return () => clearInterval(iv);
   }, [state?.stage, state?.turnEndsAt, room.phaseEndsAt]);

@@ -160,11 +160,12 @@ export const targetQuizEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
     if (action.type !== 'target_quiz_pick') return;
+    if (typeof action.index !== 'number' || !Number.isFinite(action.index)) return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
     if (internal.picks[playerId] !== undefined) return;
 
-    internal.picks[playerId] = Math.max(0, Math.min(3, action.index));
+    internal.picks[playerId] = Math.max(0, Math.min(3, Math.round(action.index)));
     const state = room.gameState as TargetQuizState;
     state.submittedIds = Object.keys(internal.picks);
     onBroadcast();
@@ -174,6 +175,28 @@ export const targetQuizEngine: MiniGameEngine = {
         finalizeTargetQuiz(room, onBroadcast, onFinish);
       }, 450);
       room.timers.add(t);
+    }
+  },
+
+  onPlayerLeave(room, playerId, onBroadcast, onFinish) {
+    const internal = roomInternals.get(room);
+    if (!internal || internal.finished) return;
+
+    // 주인공이 아직 고르지 않고 나갔다면 즉시 종료
+    if (
+      playerId === internal.targetId &&
+      internal.picks[internal.targetId] === undefined
+    ) {
+      finalizeTargetQuiz(room, onBroadcast, onFinish);
+      return;
+    }
+
+    const activePlayers = room.players.filter((p) => p.connected);
+    if (
+      activePlayers.length > 0 &&
+      activePlayers.every((p) => internal.picks[p.id] !== undefined)
+    ) {
+      finalizeTargetQuiz(room, onBroadcast, onFinish);
     }
   },
 

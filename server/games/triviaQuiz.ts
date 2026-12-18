@@ -174,6 +174,7 @@ export const triviaQuizEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
     if (action.type !== 'trivia_answer') return;
+    if (typeof action.index !== 'number' || !Number.isFinite(action.index)) return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished || internal.revealing) return;
     if (internal.answers[playerId]) return;

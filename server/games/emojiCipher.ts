@@ -134,6 +134,7 @@ export const emojiCipherEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
     if (action.type !== 'emoji_guess') return;
+    if (typeof action.answer !== 'string') return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
     if (internal.guesses[playerId]) return;

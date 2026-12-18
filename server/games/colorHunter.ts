@@ -146,8 +146,9 @@ export const colorHunterEngine: MiniGameEngine = {
     if (!internal || internal.finished) return;
     if (internal.submissions[playerId]) return;
 
-    const cleanHex = /^#[0-9A-Fa-f]{6}$/.test(action.hex)
-      ? action.hex.toUpperCase()
+    const rawHex = typeof action.hex === 'string' ? action.hex : '';
+    const cleanHex = /^#[0-9A-Fa-f]{6}$/.test(rawHex)
+      ? rawHex.toUpperCase()
       : '#808080';
     const verifiedSim = computeColorSimilarity(internal.target.hex, cleanHex);
 

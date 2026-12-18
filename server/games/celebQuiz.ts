@@ -172,13 +172,14 @@ export const celebQuizEngine: MiniGameEngine = {
 
   handleAction(room, playerId, action, onBroadcast, onFinish) {
     if (action.type !== 'celeb_guess') return;
+    if (typeof action.text !== 'string') return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
 
     // Already solved players cannot answer subsequent questions!
     if (internal.solvedOrder.includes(playerId)) return;
 
-    const norm = normalizeName(action.text || '');
+    const norm = normalizeName(action.text);
     const matched = internal.currentCeleb.aliases.some(
       (a) => normalizeName(a) === norm
     );

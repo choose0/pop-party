@@ -32,5 +32,11 @@ export interface MiniGameEngine {
     onBroadcast: BroadcastFn,
     onFinish: FinishRoundFn
   ): void;
+  onPlayerLeave?(
+    room: ServerRoomContext,
+    playerId: string,
+    onBroadcast: BroadcastFn,
+    onFinish: FinishRoundFn
+  ): void;
   cleanup(room: ServerRoomContext): void;
 }

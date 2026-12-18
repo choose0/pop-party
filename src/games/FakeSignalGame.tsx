@@ -4,6 +4,7 @@ import type {
   GameActionPayload,
   RoomSnapshot,
 } from '../../shared/types';
+import { getServerNow } from '../utils/serverTime';
 import { sound, vibrate } from '../utils/sound';
 import { CharacterAvatar } from '../components/CharacterAvatar';
 
@@ -33,7 +34,7 @@ export function FakeSignalGame({ room, playerId, onAction }: FakeSignalGameProps
   if (!state) return null;
 
   const myRec = state.reactions[playerId] ?? { penalties: 0 };
-  const isLocked = Boolean(myRec.lockedUntil && Date.now() < myRec.lockedUntil);
+  const isLocked = Boolean(myRec.lockedUntil && getServerNow() < myRec.lockedUntil);
   const reacted = myRec.ms !== undefined;
 
   const handleTap = () => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MINI_GAMES } from '../../shared/games';
 import type { RoomSnapshot } from '../../shared/types';
+import { getServerNow } from '../utils/serverTime';
 import { sound, vibrate } from '../utils/sound';
 import { CharacterAvatar } from './CharacterAvatar';
 
@@ -25,7 +26,7 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
 
     const update = () => {
       if (!room.phaseEndsAt) return;
-      const diff = Math.max(0, Math.ceil((room.phaseEndsAt - Date.now()) / 1000));
+      const diff = Math.max(0, Math.ceil((room.phaseEndsAt - getServerNow()) / 1000));
       setLeftSec(diff);
       if (prevSecRef.current !== diff) {
         if (diff > 0) {
