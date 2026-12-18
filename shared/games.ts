@@ -21,6 +21,9 @@ export const MINI_GAME_ORDER: MiniGameId[] = [
   'korean_cipher',
   'celeb_quiz',
   'basketball_shoot',
+  'reverse_typing',
+  'sentence_speed',
+  'flag_capital',
 ];
 
 export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
@@ -183,6 +186,30 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
     emoji: '🏀',
     accentColor: '#FF4F5E',
     howToPlay: '농구공을 당겨 조준하고 골대에 넣으세요!\n15초 동안 가장 많이 넣는 사람이 우승!',
+  },
+  reverse_typing: {
+    id: 'reverse_typing',
+    title: '거꾸로 타이핑',
+    subtitle: '단어를 뒤집어서 빠르게 입력!',
+    emoji: '🔁',
+    accentColor: '#2EC4B6',
+    howToPlay: '화면에 나온 단어를 거꾸로 뒤집어\n오타 없이 가장 빠르게 입력하세요!',
+  },
+  sentence_speed: {
+    id: 'sentence_speed',
+    title: '문장 스피드 타자',
+    subtitle: '문장을 오타 없이 초고속 입력!',
+    emoji: '⌨️',
+    accentColor: '#FFD23F',
+    howToPlay: '제시된 짧은 문장을 그대로 보고\n누구보다 빠르게 정확히 입력하세요!',
+  },
+  flag_capital: {
+    id: 'flag_capital',
+    title: '수도/국기 퀴즈',
+    subtitle: '국기 보고 나라·수도 맞히기!',
+    emoji: '🌍',
+    accentColor: '#2EC4B6',
+    howToPlay: '국기나 나라 이름을 보고\n4개 보기 중 정답을 빠르게 고르세요!',
   },
 };
 

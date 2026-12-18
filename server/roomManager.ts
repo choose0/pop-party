@@ -24,11 +24,14 @@ import { chosungRelayEngine } from './games/chosungRelay';
 import { colorHunterEngine } from './games/colorHunter';
 import { emojiCipherEngine } from './games/emojiCipher';
 import { fakeSignalEngine } from './games/fakeSignal';
+import { flagCapitalEngine } from './games/flagCapital';
 import { gyroBalanceEngine } from './games/gyroBalance';
 import { koreanCipherEngine } from './games/koreanCipher';
 import { mathCompareEngine } from './games/mathCompare';
 import { miniLiarEngine } from './games/miniLiar';
 import { quickDrawEngine } from './games/quickDraw';
+import { reverseTypingEngine } from './games/reverseTyping';
+import { sentenceSpeedEngine } from './games/sentenceSpeed';
 import { sodaShakeEngine } from './games/sodaShake';
 import { stopwatchEngine } from './games/stopwatch';
 import { stroopSpeedEngine } from './games/stroopSpeed';
@@ -59,6 +62,9 @@ const ENGINES: Record<MiniGameId, MiniGameEngine> = {
   korean_cipher: koreanCipherEngine,
   celeb_quiz: celebQuizEngine,
   basketball_shoot: basketballShootEngine,
+  reverse_typing: reverseTypingEngine,
+  sentence_speed: sentenceSpeedEngine,
+  flag_capital: flagCapitalEngine,
 };
 
 const BOT_NAMES = ['모찌봇', '포포봇', '삐약봇', '젤리봇', '쿠키봇', '두부봇'];

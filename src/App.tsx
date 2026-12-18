@@ -12,11 +12,14 @@ import { ChosungRelayGame } from './games/ChosungRelayGame';
 import { ColorHunterGame } from './games/ColorHunterGame';
 import { EmojiCipherGame } from './games/EmojiCipherGame';
 import { FakeSignalGame } from './games/FakeSignalGame';
+import { FlagCapitalGame } from './games/FlagCapitalGame';
 import { GyroBalanceGame } from './games/GyroBalanceGame';
 import { KoreanCipherGame } from './games/KoreanCipherGame';
 import { MathCompareGame } from './games/MathCompareGame';
 import { MiniLiarGame } from './games/MiniLiarGame';
 import { QuickDrawGame } from './games/QuickDrawGame';
+import { ReverseTypingGame } from './games/ReverseTypingGame';
+import { SentenceSpeedGame } from './games/SentenceSpeedGame';
 import { SodaShakeGame } from './games/SodaShakeGame';
 import { StopwatchGame } from './games/StopwatchGame';
 import { StroopSpeedGame } from './games/StroopSpeedGame';
@@ -152,6 +155,15 @@ export function App() {
       )}
       {room.phase === 'playing' && room.currentGameId === 'basketball_shoot' && (
         <BasketballShootGame key={`${room.currentGameIndex}-${room.subRound}`} room={room} playerId={playerId} onAction={sendAction} />
+      )}
+      {room.phase === 'playing' && room.currentGameId === 'reverse_typing' && (
+        <ReverseTypingGame key={`${room.currentGameIndex}-${room.subRound}`} room={room} playerId={playerId} onAction={sendAction} />
+      )}
+      {room.phase === 'playing' && room.currentGameId === 'sentence_speed' && (
+        <SentenceSpeedGame key={`${room.currentGameIndex}-${room.subRound}`} room={room} playerId={playerId} onAction={sendAction} />
+      )}
+      {room.phase === 'playing' && room.currentGameId === 'flag_capital' && (
+        <FlagCapitalGame key={`${room.currentGameIndex}-${room.subRound}`} room={room} playerId={playerId} onAction={sendAction} />
       )}
 
       {room.phase === 'round_result' && (

@@ -18,7 +18,10 @@ export type MiniGameId =
   | 'emoji_cipher'
   | 'korean_cipher'
   | 'celeb_quiz'
-  | 'basketball_shoot';
+  | 'basketball_shoot'
+  | 'reverse_typing'
+  | 'sentence_speed'
+  | 'flag_capital';
 
 export type GamePhase =
   | 'lobby'
@@ -254,6 +257,26 @@ export interface BasketballShootState {
   scores: Record<string, number>;
 }
 
+export interface ReverseTypingState {
+  word: string;
+  hint: string;
+  solvedOrder: string[];
+}
+
+export interface SentenceSpeedState {
+  text: string;
+  solvedOrder: string[];
+}
+
+export interface FlagCapitalState {
+  mode: 'flag' | 'capital';
+  prompt: string;
+  subText: string;
+  options: string[];
+  submittedIds: string[];
+  correctIds: string[];
+}
+
 export type MiniGamePublicState =
   | TelepathyState
   | StopwatchState
@@ -275,6 +298,9 @@ export type MiniGamePublicState =
   | KoreanCipherState
   | CelebQuizState
   | BasketballShootState
+  | ReverseTypingState
+  | SentenceSpeedState
+  | FlagCapitalState
   | null;
 
 export interface RoomSnapshot {
@@ -342,4 +368,7 @@ export type GameActionPayload =
   | { type: 'emoji_guess'; answer: string }
   | { type: 'korean_cipher_guess'; text: string }
   | { type: 'celeb_guess'; text: string }
-  | { type: 'basketball_score'; swish: boolean };
+  | { type: 'basketball_score'; swish: boolean }
+  | { type: 'reverse_typing_guess'; text: string }
+  | { type: 'sentence_speed_guess'; text: string }
+  | { type: 'flag_capital_guess'; answer: string };
