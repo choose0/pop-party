@@ -115,10 +115,14 @@ function finalizeTelepathy(
     const sortedVals = numericEntries
       .map(([, val]) => val)
       .sort((a, b) => a - b);
+    const mid = Math.floor(sortedVals.length / 2);
+    // 짝수 명일 때는 가운데 두 값의 평균을 사용해 큰 숫자를 고른 쪽만 유리해지지 않게 보정
     const median =
-      sortedVals.length > 0
-        ? sortedVals[Math.floor(sortedVals.length / 2)]
-        : Math.round((min + max) / 2);
+      sortedVals.length === 0
+        ? Math.round((min + max) / 2)
+        : sortedVals.length % 2 === 1
+          ? sortedVals[mid]
+          : (sortedVals[mid - 1] + sortedVals[mid]) / 2;
 
     const maxNormDiff =
       numericEntries.length > 1
@@ -172,8 +176,12 @@ function finalizeTelepathy(
   }
 
   results.sort((a, b) => b.delta - a.delta);
+  let currentRank = 1;
   results.forEach((r, i) => {
-    r.rank = i + 1;
+    if (i > 0 && r.delta < results[i - 1].delta) {
+      currentRank = i + 1;
+    }
+    r.rank = currentRank;
   });
 
   onBroadcast();
