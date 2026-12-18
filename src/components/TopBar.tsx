@@ -28,27 +28,19 @@ export function TopBar({ room, onLeave }: TopBarProps) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        {room.phase === 'lobby' ? (
-          <span
-            className="toy-pill"
-            style={{ background: 'var(--brand-yellow)', fontSize: '0.85rem' }}
-          >
-            🎪 POP! PARTY
-          </span>
-        ) : (
-          <span
-            className="toy-pill"
-            style={{ background: 'var(--brand-yellow)', fontSize: '0.85rem' }}
-          >
-            🎪 {room.code}
-          </span>
-        )}
+        <span
+          className="topbar-chip"
+          style={{ background: 'var(--brand-yellow)', fontWeight: 700 }}
+        >
+          🎪 {room.phase === 'lobby' ? 'POP! PARTY' : room.code}
+        </span>
         {room.phase !== 'lobby' && room.phase !== 'final_podium' && (
           <span
-            className="toy-pill"
-            style={{ background: 'var(--surface)', fontWeight: 500 }}
+            className="topbar-chip"
+            style={{ background: 'var(--surface)' }}
+            title={`총 ${room.totalGames}개 게임 중 ${room.currentGameIndex + 1}번째 · 라운드 ${room.subRound + 1}/${room.subRoundsPerGame}`}
           >
-            게임 {room.currentGameIndex + 1}/{room.totalGames} · {room.subRound + 1}/{room.subRoundsPerGame}R
+            게임 {room.currentGameIndex + 1}/{room.totalGames} · {room.subRound + 1}R
           </span>
         )}
       </div>
@@ -56,8 +48,8 @@ export function TopBar({ room, onLeave }: TopBarProps) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <button
           type="button"
-          className="toy-btn toy-btn-sm"
-          style={{ background: 'var(--surface)' }}
+          className="topbar-chip"
+          style={{ background: 'var(--surface)', width: 38, padding: 0 }}
           onClick={toggleMute}
           aria-label="소리 켜기/끄기"
         >
@@ -65,8 +57,8 @@ export function TopBar({ room, onLeave }: TopBarProps) {
         </button>
         <button
           type="button"
-          className="toy-btn toy-btn-sm"
-          style={{ background: 'var(--surface-muted)', fontSize: '0.82rem' }}
+          className="topbar-chip"
+          style={{ background: 'var(--surface-muted)' }}
           onClick={onLeave}
         >
           나가기
