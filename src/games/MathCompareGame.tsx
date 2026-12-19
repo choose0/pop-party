@@ -120,7 +120,7 @@ export function MathCompareGame({
         </div>
 
         <div style={{ fontWeight: 800, fontSize: '0.88rem', color: 'var(--ink-soft)' }}>
-          정답 {myScore.correct}개 · 실수 {myScore.wrong}개
+          정답 {myScore.correct}개 / 실수 {myScore.wrong}개
         </div>
       </div>
 

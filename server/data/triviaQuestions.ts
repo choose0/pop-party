@@ -279,7 +279,7 @@ export const TRIVIA_QUESTIONS: TriviaQuestionItem[] = [
   {
     id: 'nm-19',
     difficulty: 'normal',
-    question: '야구에서 한 타자가 한 경기에 안타·2루타·3루타·홈런을 모두 기록하는 것은?',
+    question: '야구에서 한 타자가 한 경기에 안타, 2루타, 3루타, 홈런을 모두 기록하는 것은?',
     options: ['그랜드슬램', '퍼펙트게임', '노히트노런', '사이클링 히트'],
     correctIndex: 3,
   },
@@ -407,7 +407,7 @@ export const TRIVIA_QUESTIONS: TriviaQuestionItem[] = [
   {
     id: 'hd-17',
     difficulty: 'hard',
-    question: '항해·항공에서 쓰는 거리 단위 1해리(Nautical Mile)는 정확히 몇 m일까요?',
+    question: '항해, 항공에서 쓰는 거리 단위 1해리(Nautical Mile)는 정확히 몇 m일까요?',
     options: ['1,000m', '1,609m', '1,852m', '2,048m'],
     correctIndex: 2,
   },

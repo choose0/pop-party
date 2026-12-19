@@ -407,7 +407,7 @@ export function LobbyScreen({
               🎮 몇 개의 게임을 할까요?
             </span>
             <span style={{ fontSize: '0.78rem', fontWeight: 500, color: 'var(--ink-soft)' }}>
-              게임당 3R · 총 {room.roundCount * 3}R
+              게임당 {3}라운드 (총 {room.roundCount * 3}라운드)
             </span>
           </div>
 

@@ -65,7 +65,7 @@ export function TriviaQuizGame({
           {diffMeta.label}
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)' }}>
-          문제 {state.questionIndex + 1}/{state.totalQuestions} · ⏳ {leftSec}초
+          문제 {state.questionIndex + 1}/{state.totalQuestions} | ⏳ {leftSec}초
         </span>
       </div>
 

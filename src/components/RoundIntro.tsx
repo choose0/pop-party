@@ -98,7 +98,7 @@ export function RoundIntro({ room, playerId, onReady }: RoundIntroProps) {
         }}
       >
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)', fontSize: '0.88rem' }}>
-          GAME {room.currentGameIndex + 1} / {room.totalGames} · {room.subRoundsPerGame}라운드
+          Game {room.currentGameIndex + 1}/{room.totalGames}
         </span>
 
         <div className="float-bob" style={{ fontSize: '4.2rem', lineHeight: 1 }}>

@@ -71,7 +71,7 @@ export const TELEPATHY_QUESTIONS: TelepathyQuestionItem[] = [
   {
     id: 'ox-spoil',
     mode: 'ox',
-    question: '기다리던 영화·드라마 결말을 미리 들어도 별로 상관없다?',
+    question: '기다리던 영화, 드라마 결말을 미리 들어도 별로 상관없다?',
   },
   {
     id: 'ox-cucumber',
@@ -96,7 +96,7 @@ export const TELEPATHY_QUESTIONS: TelepathyQuestionItem[] = [
   {
     id: 'ox-sns',
     mode: 'ox',
-    question: '나중에 사진첩 정리하려고 인스타·블로그에 일상 기록을 남긴다?',
+    question: '나중에 사진첩 정리하려고 인스타, 블로그에 일상 기록을 남긴다?',
   },
 
   // A/B 밸런스 & MBTI 텔레파시 질문
@@ -180,7 +180,7 @@ export const TELEPATHY_QUESTIONS: TelepathyQuestionItem[] = [
   {
     id: 'ab-seat',
     mode: 'ab',
-    question: '장거리 버스·비행기 탈 때 선호하는 자리는?',
+    question: '장거리 버스, 비행기 탈 때 선호하는 자리는?',
     optionA: '바깥 구경하는 창가 자리',
     optionB: '화장실 편한 복도 자리',
   },
@@ -294,7 +294,7 @@ export const TELEPATHY_QUESTIONS: TelepathyQuestionItem[] = [
   {
     id: 'sp-commute',
     mode: 'spectrum',
-    question: '출근·등교 이동 시간으로\n버틸 수 있는 마지노선은?',
+    question: '출근, 등교 이동 시간으로\n버틸 수 있는 마지노선은?',
     min: 10,
     max: 120,
     unit: '분',
@@ -344,7 +344,7 @@ export const TELEPATHY_QUESTIONS: TelepathyQuestionItem[] = [
   {
     id: 'sp-shower',
     mode: 'spectrum',
-    question: '퇴근·귀가 후 씻고 나오기까지\n보통 몇 분쯤 걸리나요?',
+    question: '퇴근, 귀가 후 씻고 나오기까지\n보통 몇 분쯤 걸리나요?',
     min: 5,
     max: 60,
     unit: '분',

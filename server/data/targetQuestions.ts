@@ -11,7 +11,7 @@ export const TARGET_QUESTIONS: TargetQuestionItem[] = [
     options: [
       '아무한테도 말 안 하고 잠적',
       '일단 퇴사부터 외치기',
-      '가족·친구들한테 한턱 쏘기',
+      '가족, 친구들한테 한턱 쏘기',
       '건물/집부터 바로 계약',
     ],
   },
@@ -32,7 +32,7 @@ export const TARGET_QUESTIONS: TargetQuestionItem[] = [
       '오후 2시까지 꿀잠',
       '넷플릭스/유튜브 정주행',
       '일단 카페나 밖으로 나감',
-      '밀린 청소·정리 시작',
+      '밀린 청소, 정리 시작',
     ],
   },
   {
@@ -77,7 +77,7 @@ export const TARGET_QUESTIONS: TargetQuestionItem[] = [
       '분위기 띄우는 신나는 댄스곡',
       '고음 폭발 감성 발라드',
       '스웨그 넘치는 힙합/랩',
-      '추억의 애니메이션·올드팝',
+      '추억의 애니메이션, 올드팝',
     ],
   },
   {
@@ -300,7 +300,7 @@ export const TARGET_QUESTIONS: TargetQuestionItem[] = [
     template: '{name}님이 한 달 동안 무조건 지켜야 하는 챌린지 중 제일 자신 있는 건?',
     options: [
       '하루 1만 보 걷기',
-      '커피·탄산음료 안 마시기',
+      '커피, 탄산음료 안 마시기',
       '배달 음식 절대 안 시키기',
       '매일 밤 12시 전에 잠들기',
     ],

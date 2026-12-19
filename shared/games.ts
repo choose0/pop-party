@@ -146,7 +146,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
     subtitle: '돌아가며 7초 안에 단어 입력!',
     emoji: '🔤',
     accentColor: '#2EC4B6',
-    howToPlay: '내 차례가 오면 7초 안에 초성에 맞는\n2글자 단어를 입력하세요! 중복·실패 시 탈락!',
+    howToPlay: '내 차례가 오면 7초 안에 초성에 맞는\n2글자 단어를 입력하세요! 중복이나 실패 시 탈락!',
   },
   math_compare: {
     id: 'math_compare',
@@ -162,7 +162,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
     subtitle: '이모지가 뜻하는 단어는?',
     emoji: '🧩',
     accentColor: '#2EC4B6',
-    howToPlay: '이모지 조합이 가리키는 영화·속담·음식을\n보기에서 가장 빠르게 맞히세요!',
+    howToPlay: '이모지 조합이 가리키는 영화, 속담, 음식을\n보기에서 가장 빠르게 맞히세요!',
   },
   korean_cipher: {
     id: 'korean_cipher',
@@ -207,7 +207,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   flag_capital: {
     id: 'flag_capital',
     title: '국기 수도 퀴즈',
-    subtitle: '국기 보고 나라·수도 맞히기!',
+    subtitle: '국기 보고 나라와 수도 맞히기!',
     emoji: '🌍',
     accentColor: '#2EC4B6',
     howToPlay: '국기나 나라 이름을 보고\n4개 보기 중 정답을 빠르게 고르세요!',

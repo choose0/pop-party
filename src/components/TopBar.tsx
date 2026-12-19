@@ -38,7 +38,7 @@ export function TopBar({ room, onLeave }: TopBarProps) {
           <span
             className="topbar-chip"
             style={{ background: 'var(--surface)' }}
-            title={`총 ${room.totalGames}턴 중 ${room.currentGameIndex + 1}턴 · 라운드 ${room.subRound + 1}/${room.subRoundsPerGame}`}
+            title={`총 ${room.totalGames}턴 중 ${room.currentGameIndex + 1}턴, 라운드 ${room.subRound + 1}/${room.subRoundsPerGame}`}
           >
             턴 {room.currentGameIndex + 1}/{room.totalGames} ({room.subRound + 1}R)
           </span>
