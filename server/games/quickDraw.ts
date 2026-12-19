@@ -95,9 +95,32 @@ function finalizeQuickDraw(
 
 export const quickDrawEngine: MiniGameEngine = {
   start(room, onBroadcast, onFinish) {
-    const humans = room.players.filter((p) => !p.isBot);
-    const drawerPool = humans.length > 0 ? humans : room.players;
-    const drawer = drawerPool[room.subRound % drawerPool.length];
+    const humans = room.players.filter((p) => !p.isBot && p.connected);
+    const drawerPool =
+      humans.length > 0
+        ? humans
+        : room.players.filter((p) => p.connected).length > 0
+          ? room.players.filter((p) => p.connected)
+          : room.players;
+
+    // 한 게임(3R) 시작 시 이전 출제자 기록 초기화
+    const usedPrefix = 'qd_drawer:';
+    if (room.subRound === 0) {
+      for (const k of Array.from(room.usedQuestionIds)) {
+        if (k.startsWith(usedPrefix)) room.usedQuestionIds.delete(k);
+      }
+    }
+    let candidates = drawerPool.filter(
+      (p) => !room.usedQuestionIds.has(`${usedPrefix}${p.id}`)
+    );
+    if (candidates.length === 0) {
+      for (const k of Array.from(room.usedQuestionIds)) {
+        if (k.startsWith(usedPrefix)) room.usedQuestionIds.delete(k);
+      }
+      candidates = drawerPool;
+    }
+    const drawer = candidates[Math.floor(Math.random() * candidates.length)];
+    room.usedQuestionIds.add(`${usedPrefix}${drawer.id}`);
 
     const picked = DRAW_WORDS[Math.floor(Math.random() * DRAW_WORDS.length)];
     const decoys = DRAW_WORDS.filter((w) => w.word !== picked.word)

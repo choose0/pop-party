@@ -106,9 +106,32 @@ function finalizeTargetQuiz(
 
 export const targetQuizEngine: MiniGameEngine = {
   start(room, onBroadcast, onFinish) {
-    const humans = room.players.filter((p) => !p.isBot);
-    const pool = humans.length > 0 ? humans : room.players;
-    const target = pool[room.subRound % pool.length];
+    const humans = room.players.filter((p) => !p.isBot && p.connected);
+    const pool =
+      humans.length > 0
+        ? humans
+        : room.players.filter((p) => p.connected).length > 0
+          ? room.players.filter((p) => p.connected)
+          : room.players;
+
+    // 한 게임(3R) 시작 시 이전 주인공 기록 초기화
+    const usedPrefix = 'tq_target:';
+    if (room.subRound === 0) {
+      for (const k of Array.from(room.usedQuestionIds)) {
+        if (k.startsWith(usedPrefix)) room.usedQuestionIds.delete(k);
+      }
+    }
+    let candidates = pool.filter(
+      (p) => !room.usedQuestionIds.has(`${usedPrefix}${p.id}`)
+    );
+    if (candidates.length === 0) {
+      for (const k of Array.from(room.usedQuestionIds)) {
+        if (k.startsWith(usedPrefix)) room.usedQuestionIds.delete(k);
+      }
+      candidates = pool;
+    }
+    const target = candidates[Math.floor(Math.random() * candidates.length)];
+    room.usedQuestionIds.add(`${usedPrefix}${target.id}`);
 
     const q = pickTargetQuestion(room);
     const questionText = q.template.replace('{name}', target.name);
