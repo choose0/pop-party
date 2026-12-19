@@ -21,7 +21,7 @@ export function KoreanCipherGame({
 }: KoreanCipherGameProps) {
   const state = room.gameState as KoreanCipherState | null;
   const [text, setText] = useState('');
-  const [leftSec, setLeftSec] = useState(16);
+  const [leftSec, setLeftSec] = useState(24);
 
   useEffect(() => {
     const iv = setInterval(() => {

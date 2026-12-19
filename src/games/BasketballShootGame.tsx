@@ -72,18 +72,18 @@ export function BasketballShootGame({
       const p = physicsRef.current;
 
       if (movingHoop) {
-        p.hoopX += p.hoopDir * 1.4;
-        if (p.hoopX > 245) {
-          p.hoopX = 245;
+        p.hoopX += p.hoopDir * 1.0;
+        if (p.hoopX > 240) {
+          p.hoopX = 240;
           p.hoopDir = -1;
-        } else if (p.hoopX < 75) {
-          p.hoopX = 75;
+        } else if (p.hoopX < 80) {
+          p.hoopX = 80;
           p.hoopDir = 1;
         }
       }
 
       const hoopY = 82;
-      const rimHalf = 26;
+      const rimHalf = 34;
 
       if (p.flying) {
         p.vy += 0.38; // gravity
@@ -112,8 +112,8 @@ export function BasketballShootGame({
         if (
           !p.scoredThisShot &&
           p.vy > 0 &&
-          Math.abs(p.ballX - p.hoopX) < rimHalf - 4 &&
-          Math.abs(p.ballY - hoopY) < 10
+          Math.abs(p.ballX - p.hoopX) < rimHalf - 2 &&
+          Math.abs(p.ballY - hoopY) < 13
         ) {
           p.scoredThisShot = true;
           const swish = !p.touchedRim;
@@ -177,13 +177,15 @@ export function BasketballShootGame({
           const vx = dx * 0.16;
           const vy = Math.min(-6, dy * 0.22);
           ctx.fillStyle = '#1C1B29';
-          for (let t = 2; t <= 16; t += 2) {
+          for (let t = 2; t <= 28; t += 2) {
             const px = BALL_START_X + vx * t;
             const py = BALL_START_Y + vy * t + 0.5 * 0.38 * t * t;
+            ctx.globalAlpha = Math.max(0.2, 1 - t / 32);
             ctx.beginPath();
             ctx.arc(px, py, 3, 0, Math.PI * 2);
             ctx.fill();
           }
+          ctx.globalAlpha = 1;
         }
 
         // Basketball

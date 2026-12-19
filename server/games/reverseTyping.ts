@@ -16,12 +16,15 @@ import type {
 interface ReverseInternal {
   item: ReverseTypingItem;
   expected: string;
+  phase: 'memorize' | 'blank' | 'input';
   solvedOrder: Array<{ playerId: string; ms: number }>;
-  startedAt: number;
+  inputStartedAt: number;
   finished: boolean;
 }
 
-const DURATION_MS = 15000;
+const MEMORIZE_MS = 2500;
+const BLANK_MS = 700;
+const INPUT_MS = 12000;
 const roomInternals = new WeakMap<ServerRoomContext, ReverseInternal>();
 
 function pickWord(room: ServerRoomContext): ReverseTypingItem {
@@ -74,18 +77,21 @@ export const reverseTypingEngine: MiniGameEngine = {
   start(room, onBroadcast, onFinish) {
     const item = pickWord(room);
     const expected = [...item.word].reverse().join('');
-    const startedAt = Date.now();
+    const now = Date.now();
     const internal: ReverseInternal = {
       item,
       expected,
+      phase: 'memorize',
       solvedOrder: [],
-      startedAt,
+      inputStartedAt: now + MEMORIZE_MS + BLANK_MS,
       finished: false,
     };
     roomInternals.set(room, internal);
-    room.phaseEndsAt = startedAt + DURATION_MS;
+    // 보기 단계 카운트다운
+    room.phaseEndsAt = now + MEMORIZE_MS;
 
     const publicState: ReverseTypingState = {
+      phase: 'memorize',
       word: item.word,
       hint: item.hint,
       solvedOrder: [],
@@ -93,28 +99,53 @@ export const reverseTypingEngine: MiniGameEngine = {
     room.gameState = publicState;
     onBroadcast();
 
-    // 봇 응답 예약
-    for (const p of room.players) {
-      if (!p.isBot) continue;
-      if (Math.random() < 0.72) {
-        const delay = 4200 + Math.floor(Math.random() * 6800);
-        const bt = setTimeout(() => {
-          if (internal.finished) return;
-          this.handleAction(
-            room,
-            p.id,
-            { type: 'reverse_typing_guess', text: expected },
-            onBroadcast,
-            onFinish
-          );
-        }, delay);
-        room.timers.add(bt);
+    // 1) 보기 시간 종료 -> 단어를 숨기고 잠깐 텀을 둠
+    const blankTimer = setTimeout(() => {
+      if (internal.finished) return;
+      internal.phase = 'blank';
+      room.phaseEndsAt = Date.now() + BLANK_MS;
+      const st = room.gameState as ReverseTypingState;
+      st.phase = 'blank';
+      st.word = null;
+      onBroadcast();
+    }, MEMORIZE_MS);
+    room.timers.add(blankTimer);
+
+    // 2) 잠깐의 텀 이후 -> 입력 단계 시작
+    const inputTimer = setTimeout(() => {
+      if (internal.finished) return;
+      internal.phase = 'input';
+      internal.inputStartedAt = Date.now();
+      room.phaseEndsAt = internal.inputStartedAt + INPUT_MS;
+      const st = room.gameState as ReverseTypingState;
+      st.phase = 'input';
+      st.word = null;
+      onBroadcast();
+
+      // 봇 응답은 입력 단계 시작 이후에만 예약
+      for (const p of room.players) {
+        if (!p.isBot) continue;
+        if (Math.random() < 0.72) {
+          const delay = 2600 + Math.floor(Math.random() * 6200);
+          const bt = setTimeout(() => {
+            if (internal.finished) return;
+            this.handleAction(
+              room,
+              p.id,
+              { type: 'reverse_typing_guess', text: expected },
+              onBroadcast,
+              onFinish
+            );
+          }, delay);
+          room.timers.add(bt);
+        }
       }
-    }
+    }, MEMORIZE_MS + BLANK_MS);
+    room.timers.add(inputTimer);
 
     const endTimer = setTimeout(() => {
       finalizeReverse(room, onBroadcast, onFinish);
-    }, DURATION_MS);
+    }, MEMORIZE_MS + BLANK_MS + INPUT_MS);
     room.timers.add(endTimer);
   },
 
@@ -123,6 +154,8 @@ export const reverseTypingEngine: MiniGameEngine = {
     if (typeof action.text !== 'string') return;
     const internal = roomInternals.get(room);
     if (!internal || internal.finished) return;
+    // 단어를 보여주는 동안과 대기 텀에는 입력 차단
+    if (internal.phase !== 'input') return;
     if (internal.solvedOrder.some((s) => s.playerId === playerId)) return;
 
     const cleaned = action.text.replace(/\s+/g, '').trim();
@@ -130,7 +163,7 @@ export const reverseTypingEngine: MiniGameEngine = {
 
     internal.solvedOrder.push({
       playerId,
-      ms: Date.now() - internal.startedAt,
+      ms: Date.now() - internal.inputStartedAt,
     });
     const state = room.gameState as ReverseTypingState;
     state.solvedOrder = internal.solvedOrder.map((s) => s.playerId);

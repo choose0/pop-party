@@ -17,8 +17,55 @@ interface KcInternal {
   finished: boolean;
 }
 
-const DURATION_MS = 16000;
+const DURATION_MS = 24000;
 const roomInternals = new WeakMap<ServerRoomContext, KcInternal>();
+
+// 모든 한글 음절의 받침을 반드시 변형해 원본 글자가 그대로 남지 않게 만듦
+const FAKE_JONGSUNG = [1, 4, 7, 8, 16, 17, 19, 21, 22, 23, 24, 25, 26, 27];
+const VOWEL_TWIST: Record<number, number> = {
+  0: 0, // ㅏ
+  1: 1, // ㅑ
+  4: 4, // ㅓ
+  8: 8, // ㅗ
+  13: 13, // ㅜ
+  18: 18, // ㅡ
+  20: 20, // ㅣ
+};
+
+function distortSyllable(ch: string): string {
+  const code = ch.charCodeAt(0);
+  if (code < 0xac00 || code > 0xd7a3) return ch;
+
+  const base = code - 0xac00;
+  const cho = Math.floor(base / 588);
+  const jung = Math.floor((base % 588) / 28);
+  const jong = base % 28;
+
+  // 이미 있는 받침과 겹치지 않는 다른 받침을 강제로 부여
+  const candidates = FAKE_JONGSUNG.filter((j) => j !== jong);
+  const nextJong = candidates[Math.floor(Math.random() * candidates.length)];
+  const nextJung = VOWEL_TWIST[jung] ?? jung;
+
+  return String.fromCharCode(0xac00 + cho * 588 + nextJung * 28 + nextJong);
+}
+
+function buildScrambledCipher(displayAnswer: string): string {
+  const chars = [...displayAnswer.replace(/\s+/g, '')];
+  const distorted = chars.map(distortSyllable);
+
+  // 음절 단위 셔플 (2글자 이상이면 원래 순서와 다르게 보장)
+  const shuffled = [...distorted];
+  if (shuffled.length > 1) {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      if (shuffled.join('') !== distorted.join('')) break;
+    }
+  }
+  return shuffled.join('');
+}
 
 function normalizeKo(text: string): string {
   return text.replace(/\s+/g, '').toLowerCase().trim();
@@ -92,7 +139,7 @@ export const koreanCipherEngine: MiniGameEngine = {
     room.phaseEndsAt = startedAt + DURATION_MS;
 
     const publicState: KoreanCipherState = {
-      cipherText: item.cipherText,
+      cipherText: buildScrambledCipher(item.displayAnswer),
       hint: item.hint,
       solvedOrder: [],
     };

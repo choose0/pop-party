@@ -24,6 +24,7 @@ export const MINI_GAME_ORDER: MiniGameId[] = [
   'reverse_typing',
   'sentence_speed',
   'flag_capital',
+  'color_picker',
 ];
 
 export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
@@ -210,6 +211,14 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
     emoji: '🌍',
     accentColor: '#2EC4B6',
     howToPlay: '국기나 나라 이름을 보고\n4개 보기 중 정답을 빠르게 고르세요!',
+  },
+  color_picker: {
+    id: 'color_picker',
+    title: '색깔 기억 피커',
+    subtitle: '잠깐 본 색을 똑같이 조색!',
+    emoji: '🖌️',
+    accentColor: '#FFD23F',
+    howToPlay: '3초 동안 목표 색깔을 잘 기억한 뒤\n컬러 피커로 최대한 똑같이 맞혀보세요!',
   },
 };
 

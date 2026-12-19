@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type {
   GameActionPayload,
   ReverseTypingState,
@@ -21,33 +21,36 @@ export function ReverseTypingGame({
 }: ReverseTypingGameProps) {
   const state = room.gameState as ReverseTypingState | null;
   const [text, setText] = useState('');
-  const [leftSec, setLeftSec] = useState(15);
+  const [leftSec, setLeftSec] = useState(3);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const iv = setInterval(() => {
       if (!room.phaseEndsAt) return;
       setLeftSec(Math.max(0, Math.ceil((room.phaseEndsAt - getServerNow()) / 1000)));
-    }, 150);
+    }, 100);
     return () => clearInterval(iv);
   }, [room.phaseEndsAt]);
+
+  useEffect(() => {
+    if (state?.phase === 'input') {
+      sound.playGo();
+      vibrate(25);
+      inputRef.current?.focus();
+    }
+  }, [state?.phase]);
 
   if (!state) return null;
 
   const solvedIdx = state.solvedOrder.indexOf(playerId);
   const solved = solvedIdx !== -1;
+  const canInput = state.phase === 'input' && !solved;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (solved || !text.trim()) return;
-    const expected = [...state.word].reverse().join('');
-    const cleaned = text.replace(/\s+/g, '').trim();
-    if (cleaned === expected) {
-      sound.playSuccess();
-      vibrate(35);
-    } else {
-      sound.playBuzz();
-      vibrate(25);
-    }
+    if (!canInput || !text.trim()) return;
+    sound.playPop();
+    vibrate(20);
     onAction({ type: 'reverse_typing_guess', text });
   };
 
@@ -60,18 +63,30 @@ export function ReverseTypingGame({
         <span
           className="toy-pill"
           style={{
-            background: leftSec <= 4 ? 'var(--brand-red)' : 'var(--brand-yellow)',
-            color: leftSec <= 4 ? '#FFF' : 'var(--ink)',
+            background:
+              state.phase === 'input' && leftSec <= 4
+                ? 'var(--brand-red)'
+                : 'var(--brand-yellow)',
+            color: state.phase === 'input' && leftSec <= 4 ? '#FFF' : 'var(--ink)',
           }}
         >
-          ⏳ {leftSec}초
+          {state.phase === 'memorize'
+            ? `👀 기억 ${leftSec}초`
+            : state.phase === 'blank'
+              ? '⏳ 준비...'
+              : `⏳ ${leftSec}초`}
         </span>
       </div>
 
       <div
         className="toy-card pop-in"
         style={{
-          background: 'var(--brand-yellow-soft)',
+          background:
+            state.phase === 'memorize'
+              ? 'var(--brand-yellow-soft)'
+              : state.phase === 'blank'
+                ? 'var(--surface-muted)'
+                : 'var(--surface)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -79,39 +94,73 @@ export function ReverseTypingGame({
           textAlign: 'center',
           gap: 10,
           padding: '24px 16px',
+          minHeight: 150,
         }}
       >
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
           💡 {state.hint}
         </span>
-        <div
-          className="font-display"
-          style={{ fontSize: '2.1rem', letterSpacing: '0.04em', lineHeight: 1.25 }}
-        >
-          {state.word}
-        </div>
-        <div style={{ fontSize: '0.82rem', color: 'var(--ink-soft)' }}>
-          이 단어를 뒤집어서 거꾸로 입력하세요!
-        </div>
+
+        {state.phase === 'memorize' && (
+          <>
+            <div
+              className="font-display"
+              style={{ fontSize: '2.2rem', letterSpacing: '0.04em', lineHeight: 1.25 }}
+            >
+              {state.word}
+            </div>
+            <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--brand-red)' }}>
+              잠시 후 가려집니다! 단어를 기억하세요!
+            </div>
+          </>
+        )}
+
+        {state.phase === 'blank' && (
+          <>
+            <div className="font-display" style={{ fontSize: '2.1rem', opacity: 0.45 }}>
+              ? ? ?
+            </div>
+            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-soft)' }}>
+              머릿속으로 거꾸로 뒤집는 중...
+            </div>
+          </>
+        )}
+
+        {state.phase === 'input' && (
+          <>
+            <div className="font-display" style={{ fontSize: '1.65rem' }}>
+              🙈 단어 숨김!
+            </div>
+            <div style={{ fontSize: '0.84rem', color: 'var(--ink-soft)' }}>
+              방금 본 단어를 거꾸로 입력하세요!
+            </div>
+          </>
+        )}
       </div>
 
       {!solved ? (
         <form onSubmit={handleSubmit} className="toy-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <input
+            ref={inputRef}
             type="text"
             className="toy-input"
-            placeholder="거꾸로 입력..."
+            placeholder={
+              state.phase === 'input'
+                ? '거꾸로 입력...'
+                : '잠시 후 입력할 수 있어요!'
+            }
             value={text}
+            disabled={!canInput}
             onChange={(e) => setText(e.target.value)}
-            autoFocus
             autoComplete="off"
           />
           <button
             type="submit"
             className="toy-btn"
+            disabled={!canInput}
             style={{ background: 'var(--brand-mint)', color: '#FFFFFF' }}
           >
-            정답 제출!
+            {canInput ? '정답 제출!' : '입력 대기 중...'}
           </button>
         </form>
       ) : (

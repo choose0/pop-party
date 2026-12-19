@@ -10,6 +10,7 @@ import { BombPassGame } from './games/BombPassGame';
 import { CelebQuizGame } from './games/CelebQuizGame';
 import { ChosungRelayGame } from './games/ChosungRelayGame';
 import { ColorHunterGame } from './games/ColorHunterGame';
+import { ColorPickerGame } from './games/ColorPickerGame';
 import { EmojiCipherGame } from './games/EmojiCipherGame';
 import { FakeSignalGame } from './games/FakeSignalGame';
 import { FlagCapitalGame } from './games/FlagCapitalGame';
@@ -164,6 +165,9 @@ export function App() {
       )}
       {room.phase === 'playing' && room.currentGameId === 'flag_capital' && (
         <FlagCapitalGame key={`${room.currentGameIndex}-${room.subRound}`} room={room} playerId={playerId} onAction={sendAction} />
+      )}
+      {room.phase === 'playing' && room.currentGameId === 'color_picker' && (
+        <ColorPickerGame key={`${room.currentGameIndex}-${room.subRound}`} room={room} playerId={playerId} onAction={sendAction} />
       )}
 
       {room.phase === 'round_result' && (

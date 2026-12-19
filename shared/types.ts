@@ -21,7 +21,8 @@ export type MiniGameId =
   | 'basketball_shoot'
   | 'reverse_typing'
   | 'sentence_speed'
-  | 'flag_capital';
+  | 'flag_capital'
+  | 'color_picker';
 
 export type GamePhase =
   | 'lobby'
@@ -258,7 +259,8 @@ export interface BasketballShootState {
 }
 
 export interface ReverseTypingState {
-  word: string;
+  phase: 'memorize' | 'blank' | 'input';
+  word: string | null;
   hint: string;
   solvedOrder: string[];
 }
@@ -275,6 +277,14 @@ export interface FlagCapitalState {
   options: string[];
   submittedIds: string[];
   correctIds: string[];
+}
+
+export interface ColorPickerState {
+  phase: 'memorize' | 'pick' | 'done';
+  targetHex: string | null;
+  targetName: string;
+  submittedIds: string[];
+  submissions: Record<string, { hex: string; similarity: number }>;
 }
 
 export type MiniGamePublicState =
@@ -301,6 +311,7 @@ export type MiniGamePublicState =
   | ReverseTypingState
   | SentenceSpeedState
   | FlagCapitalState
+  | ColorPickerState
   | null;
 
 export interface RoomSnapshot {
@@ -371,4 +382,5 @@ export type GameActionPayload =
   | { type: 'basketball_score'; swish: boolean }
   | { type: 'reverse_typing_guess'; text: string }
   | { type: 'sentence_speed_guess'; text: string }
-  | { type: 'flag_capital_guess'; answer: string };
+  | { type: 'flag_capital_guess'; answer: string }
+  | { type: 'color_picker_submit'; hex: string };

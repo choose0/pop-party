@@ -25,6 +25,7 @@ export function ColorHunterGame({
 }: ColorHunterGameProps) {
   const state = room.gameState as ColorHunterState | null;
   const [pickedHex, setPickedHex] = useState('#FFFFFF');
+  const [hasPhoto, setHasPhoto] = useState(false);
   const [leftSec, setLeftSec] = useState(40);
   const [loadingPhoto, setLoadingPhoto] = useState(false);
 
@@ -49,6 +50,7 @@ export function ColorHunterGame({
     try {
       const hex = await extractDominantCenterHex(file);
       setPickedHex(hex);
+      setHasPhoto(true);
       sound.playPop();
     } catch {
       sound.playBuzz();
@@ -58,7 +60,7 @@ export function ColorHunterGame({
   };
 
   const handleSubmit = () => {
-    if (submitted) return;
+    if (submitted || !hasPhoto) return;
     sound.playSuccess();
     vibrate(30);
     onAction({
@@ -144,35 +146,12 @@ export function ColorHunterGame({
                 {submitted ? '제출된 색' : '추출된 내 색'}
               </div>
               <div className="font-display" style={{ fontSize: '1.25rem' }}>
-                일치도 {mySubmission?.similarity ?? previewSim}%
+                {submitted || hasPhoto
+                  ? `일치도 ${mySubmission?.similarity ?? previewSim}%`
+                  : '사진을 먼저 찍어주세요'}
               </div>
             </div>
           </div>
-
-          {!submitted && (
-            <label
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                border: '2.5px solid #1A1A2E',
-                borderRadius: 14,
-                padding: '6px 10px',
-                background: '#F1F5F9',
-                fontWeight: 800,
-                fontSize: '0.8rem',
-                cursor: 'pointer',
-              }}
-            >
-              🎨 피커
-              <input
-                type="color"
-                value={pickedHex}
-                onChange={(e) => setPickedHex(e.target.value.toUpperCase())}
-                style={{ width: 24, height: 24, border: 'none', background: 'none', padding: 0 }}
-              />
-            </label>
-          )}
         </div>
 
         <label
@@ -197,7 +176,7 @@ export function ColorHunterGame({
         <button
           type="button"
           className="toy-btn"
-          disabled={submitted}
+          disabled={submitted || !hasPhoto}
           onClick={handleSubmit}
           style={{
             background: submitted ? 'var(--surface-muted)' : 'var(--brand-red)',
@@ -205,7 +184,11 @@ export function ColorHunterGame({
             fontSize: '1.25rem',
           }}
         >
-          {submitted ? '✅ 제출 완료! 친구들 대기 중...' : '🚀 이 색깔로 제출하기!'}
+          {submitted
+            ? '✅ 제출 완료! 친구들 대기 중...'
+            : hasPhoto
+              ? '🚀 이 색깔로 제출하기!'
+              : '먼저 사진을 찍어주세요'}
         </button>
       </div>
 

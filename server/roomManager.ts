@@ -22,6 +22,7 @@ import { bombPassEngine } from './games/bombPass';
 import { celebQuizEngine } from './games/celebQuiz';
 import { chosungRelayEngine } from './games/chosungRelay';
 import { colorHunterEngine } from './games/colorHunter';
+import { colorPickerEngine } from './games/colorPicker';
 import { emojiCipherEngine } from './games/emojiCipher';
 import { fakeSignalEngine } from './games/fakeSignal';
 import { flagCapitalEngine } from './games/flagCapital';
@@ -65,6 +66,7 @@ const ENGINES: Record<MiniGameId, MiniGameEngine> = {
   reverse_typing: reverseTypingEngine,
   sentence_speed: sentenceSpeedEngine,
   flag_capital: flagCapitalEngine,
+  color_picker: colorPickerEngine,
 };
 
 const BOT_NAMES = ['모찌봇', '포포봇', '삐약봇', '젤리봇', '쿠키봇', '두부봇'];
