@@ -83,7 +83,7 @@ export function SodaShakeGame({ room, playerId, onAction }: SodaShakeGameProps) 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🥤 쉐이크 탄산폭탄
+          🥤 탄산 쉐이크
         </span>
         <span
           className="toy-pill"

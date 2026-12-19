@@ -55,7 +55,7 @@ export function ColorPickerGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🖌️ 색깔 기억 피커
+          🖌️ 컬러 메모리
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)' }}>
           {state.phase === 'memorize' ? `👀 기억 ${leftSec}초` : `⏳ ${leftSec}초`}

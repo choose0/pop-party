@@ -259,7 +259,7 @@ export function BasketballShootGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🏀 포켓 농구 슛 ({myPts}점)
+          🏀 포켓 농구 ({myPts}점)
         </span>
         <span
           className="toy-pill"

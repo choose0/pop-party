@@ -137,7 +137,7 @@ export function QuickDrawGame({ room, playerId, onAction }: QuickDrawGameProps) 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🖍️ 15초 스피드 낙서
+          🖍️ 스피드 스케치
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)' }}>
           ⏳ {leftSec}초

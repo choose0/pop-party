@@ -46,7 +46,7 @@ export function BombPassGame({ room, playerId, onAction }: BombPassGameProps) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          💣 폭탄 돌리기
+          💣 시한폭탄 패스
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-red-soft)' }}>
           ⏱️ 언제 터질지 모름!

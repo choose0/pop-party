@@ -57,7 +57,7 @@ export function SentenceSpeedGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          ⌨️ 문장 스피드 타자
+          ⌨️ 스피드 타자
         </span>
         <span
           className="toy-pill"

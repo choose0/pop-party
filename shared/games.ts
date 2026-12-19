@@ -46,7 +46,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   soda_shake: {
     id: 'soda_shake',
-    title: '쉐이크 탄산폭탄',
+    title: '탄산 쉐이크',
     subtitle: '10초 안에 미친 듯이 흔들어!',
     emoji: '🥤',
     accentColor: '#FF4F5E',
@@ -54,7 +54,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   fake_signal: {
     id: 'fake_signal',
-    title: '가짜 신호 순발력',
+    title: '가짜 신호등',
     subtitle: '속지 마! 초록불에만 탭!',
     emoji: '⚡',
     accentColor: '#2EC4B6',
@@ -70,7 +70,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   trivia_quiz: {
     id: 'trivia_quiz',
-    title: '난이도별 상식 퀴즈',
+    title: '상식 퀴즈',
     subtitle: '쉬움 → 보통 → 어려움 3연전!',
     emoji: '🎓',
     accentColor: '#FFD23F',
@@ -78,7 +78,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   bomb_pass: {
     id: 'bomb_pass',
-    title: '폭탄 돌리기',
+    title: '시한폭탄 패스',
     subtitle: '미션 깨고 남에게 떠넘겨!',
     emoji: '💣',
     accentColor: '#FF4F5E',
@@ -86,7 +86,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   quick_draw: {
     id: 'quick_draw',
-    title: '15초 스피드 낙서',
+    title: '스피드 스케치',
     subtitle: '출제자의 그림을 맞혀라!',
     emoji: '🖍️',
     accentColor: '#FFD23F',
@@ -94,7 +94,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   gyro_balance: {
     id: 'gyro_balance',
-    title: '자이로 균형 잡기',
+    title: '자이로 밸런스',
     subtitle: '바람을 버티고 중앙을 지켜라!',
     emoji: '⚖️',
     accentColor: '#2EC4B6',
@@ -118,7 +118,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   stroop_speed: {
     id: 'stroop_speed',
-    title: '색깔 배신자',
+    title: '컬러 트랩',
     subtitle: '글자 색깔 vs 글자 뜻!',
     emoji: '🎨',
     accentColor: '#FF4F5E',
@@ -126,7 +126,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   target_quiz: {
     id: 'target_quiz',
-    title: '이 친구를 맞혀라!',
+    title: '속마음 퀴즈',
     subtitle: '주인공의 속마음 맞히기!',
     emoji: '🎯',
     accentColor: '#FFD23F',
@@ -134,7 +134,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   mini_liar: {
     id: 'mini_liar',
-    title: '초고속 미니 라이어',
+    title: '미니 라이어',
     subtitle: '다른 단어를 받은 1명을 찾아라!',
     emoji: '🕵️',
     accentColor: '#FF4F5E',
@@ -150,7 +150,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   math_compare: {
     id: 'math_compare',
-    title: '부등호 스피드 암산',
+    title: '부등호 암산',
     subtitle: '어느 쪽 식이 더 클까?',
     emoji: '🧮',
     accentColor: '#FFD23F',
@@ -158,7 +158,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   emoji_cipher: {
     id: 'emoji_cipher',
-    title: '이모지 암호 해독',
+    title: '이모지 암호',
     subtitle: '이모지가 뜻하는 단어는?',
     emoji: '🧩',
     accentColor: '#2EC4B6',
@@ -166,7 +166,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   korean_cipher: {
     id: 'korean_cipher',
-    title: '외국인 금지 한국어',
+    title: '한국어 암호',
     subtitle: '한국인만 읽을 수 있는 암호!',
     emoji: '🔡',
     accentColor: '#FF4F5E',
@@ -174,7 +174,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   celeb_quiz: {
     id: 'celeb_quiz',
-    title: '유명인 선착순 퀴즈',
+    title: '인물 퀴즈',
     subtitle: '사진 보고 이름 맞혀 탈출하기!',
     emoji: '🌟',
     accentColor: '#FFD23F',
@@ -182,7 +182,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   basketball_shoot: {
     id: 'basketball_shoot',
-    title: '포켓 농구 슛',
+    title: '포켓 농구',
     subtitle: '드래그로 포물선 슛 대결!',
     emoji: '🏀',
     accentColor: '#FF4F5E',
@@ -190,7 +190,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   reverse_typing: {
     id: 'reverse_typing',
-    title: '거꾸로 타이핑',
+    title: '거꾸로 타자',
     subtitle: '단어를 뒤집어서 빠르게 입력!',
     emoji: '🔁',
     accentColor: '#2EC4B6',
@@ -198,7 +198,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   sentence_speed: {
     id: 'sentence_speed',
-    title: '문장 스피드 타자',
+    title: '스피드 타자',
     subtitle: '문장을 오타 없이 초고속 입력!',
     emoji: '⌨️',
     accentColor: '#FFD23F',
@@ -206,7 +206,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   flag_capital: {
     id: 'flag_capital',
-    title: '수도/국기 퀴즈',
+    title: '국기 수도 퀴즈',
     subtitle: '국기 보고 나라·수도 맞히기!',
     emoji: '🌍',
     accentColor: '#2EC4B6',
@@ -214,7 +214,7 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   },
   color_picker: {
     id: 'color_picker',
-    title: '색깔 기억 피커',
+    title: '컬러 메모리',
     subtitle: '잠깐 본 색을 똑같이 조색!',
     emoji: '🖌️',
     accentColor: '#FFD23F',

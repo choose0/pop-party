@@ -49,7 +49,7 @@ export function TargetQuizGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🎯 이 친구를 맞혀라!
+          🎯 속마음 퀴즈
         </span>
         <span
           className="toy-pill"

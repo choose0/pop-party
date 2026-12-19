@@ -47,7 +47,7 @@ export function EmojiCipherGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🧩 이모지 암호 해독
+          🧩 이모지 암호
         </span>
         <span
           className="toy-pill"

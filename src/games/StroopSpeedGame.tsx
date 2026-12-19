@@ -77,7 +77,7 @@ export function StroopSpeedGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🎨 색깔 배신자
+          🎨 컬러 트랩
         </span>
         <span
           className="toy-pill"

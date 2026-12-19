@@ -69,7 +69,7 @@ export function GyroBalanceGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          ⚖️ 자이로 균형 잡기
+          ⚖️ 자이로 밸런스
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)' }}>
           ⏳ {leftSec}초

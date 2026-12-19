@@ -49,7 +49,7 @@ export function CelebQuizGame({ room, playerId, onAction }: CelebQuizGameProps) 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🌟 유명인 선착순 ({state.questionNum}번 문제)
+          🌟 인물 퀴즈 ({state.questionNum}번 문제)
         </span>
         <span
           className="toy-pill"

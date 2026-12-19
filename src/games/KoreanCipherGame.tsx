@@ -49,7 +49,7 @@ export function KoreanCipherGame({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🔡 외국인 금지 한국어
+          🔡 한국어 암호
         </span>
         <span
           className="toy-pill"

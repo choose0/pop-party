@@ -62,7 +62,7 @@ export function MiniLiarGame({ room, playerId, onAction }: MiniLiarGameProps) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1, minHeight: 0 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          🕵️ 초고속 미니 라이어
+          🕵️ 미니 라이어
         </span>
         <span
           className="toy-pill"

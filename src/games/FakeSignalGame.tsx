@@ -53,7 +53,7 @@ export function FakeSignalGame({ room, playerId, onAction }: FakeSignalGameProps
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="toy-pill" style={{ background: 'var(--surface)' }}>
-          ⚡ 가짜 신호 순발력
+          ⚡ 가짜 신호등
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)' }}>
           실수: {myRec.penalties}회
