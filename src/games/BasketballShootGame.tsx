@@ -38,6 +38,7 @@ export function BasketballShootGame({
     flying: false,
     scoredThisShot: false,
     touchedRim: false,
+    wasAboveHoop: false,
     dragging: false,
     dragX: BALL_START_X,
     dragY: BALL_START_Y,
@@ -66,6 +67,7 @@ export function BasketballShootGame({
       p.flying = false;
       p.scoredThisShot = false;
       p.touchedRim = false;
+      p.wasAboveHoop = false;
     };
 
     const step = () => {
@@ -86,9 +88,15 @@ export function BasketballShootGame({
       const rimHalf = 34;
 
       if (p.flying) {
+        const prevY = p.ballY;
         p.vy += 0.38; // gravity
         p.ballX += p.vx;
         p.ballY += p.vy;
+
+        // 공이 림보다 충분히 위쪽까지 올라간 적이 있는지 기록
+        if (p.ballY < hoopY - 10) {
+          p.wasAboveHoop = true;
+        }
 
         // Rim post collisions
         const rims = [p.hoopX - rimHalf, p.hoopX + rimHalf];
@@ -108,12 +116,14 @@ export function BasketballShootGame({
           }
         }
 
-        // Score detection (falling through hoop)
+        // 진짜 위에서 아래로 림 선을 통과했을 때만 골인 판정
         if (
           !p.scoredThisShot &&
+          p.wasAboveHoop &&
           p.vy > 0 &&
-          Math.abs(p.ballX - p.hoopX) < rimHalf - 2 &&
-          Math.abs(p.ballY - hoopY) < 13
+          prevY <= hoopY &&
+          p.ballY > hoopY &&
+          Math.abs(p.ballX - p.hoopX) < rimHalf - 4
         ) {
           p.scoredThisShot = true;
           const swish = !p.touchedRim;
