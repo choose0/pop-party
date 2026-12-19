@@ -15,7 +15,6 @@ interface ColorPickerInternal {
   finished: boolean;
 }
 
-const MEMORIZE_MS = 3000;
 const PICK_MS = 18000;
 const roomInternals = new WeakMap<ServerRoomContext, ColorPickerInternal>();
 
@@ -112,15 +111,15 @@ export const colorPickerEngine: MiniGameEngine = {
     const internal: ColorPickerInternal = {
       targetHex: picked.hex,
       targetName: picked.name,
-      phase: 'memorize',
+      phase: 'pick',
       submissions: {},
       finished: false,
     };
     roomInternals.set(room, internal);
-    room.phaseEndsAt = Date.now() + MEMORIZE_MS;
+    room.phaseEndsAt = Date.now() + PICK_MS;
 
     const publicState: ColorPickerState = {
-      phase: 'memorize',
+      phase: 'pick',
       targetHex: picked.hex,
       targetName: picked.name,
       submittedIds: [],
@@ -129,38 +128,25 @@ export const colorPickerEngine: MiniGameEngine = {
     room.gameState = publicState;
     onBroadcast();
 
-    // 기억 시간 후 목표 색 숨기고 피커 입력 단계 시작
-    const pickTimer = setTimeout(() => {
-      if (internal.finished) return;
-      internal.phase = 'pick';
-      room.phaseEndsAt = Date.now() + PICK_MS;
-      const st = room.gameState as ColorPickerState;
-      st.phase = 'pick';
-      st.targetHex = null;
-      onBroadcast();
-
-      // 봇 응답은 입력 단계 시작 이후에만 예약
-      for (const p of room.players) {
-        if (!p.isBot) continue;
-        const delay = 2200 + Math.floor(Math.random() * 5600);
-        const bt = setTimeout(() => {
-          if (internal.finished) return;
-          this.handleAction(
-            room,
-            p.id,
-            { type: 'color_picker_submit', hex: randomNearHex(internal.targetHex) },
-            onBroadcast,
-            onFinish
-          );
-        }, delay);
-        room.timers.add(bt);
-      }
-    }, MEMORIZE_MS);
-    room.timers.add(pickTimer);
+    for (const p of room.players) {
+      if (!p.isBot) continue;
+      const delay = 2500 + Math.floor(Math.random() * 6000);
+      const bt = setTimeout(() => {
+        if (internal.finished) return;
+        this.handleAction(
+          room,
+          p.id,
+          { type: 'color_picker_submit', hex: randomNearHex(internal.targetHex) },
+          onBroadcast,
+          onFinish
+        );
+      }, delay);
+      room.timers.add(bt);
+    }
 
     const endTimer = setTimeout(() => {
       finalizeColorPicker(room, onBroadcast, onFinish);
-    }, MEMORIZE_MS + PICK_MS);
+    }, PICK_MS);
     room.timers.add(endTimer);
   },
 

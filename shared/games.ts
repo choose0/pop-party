@@ -215,10 +215,10 @@ export const MINI_GAMES: Record<MiniGameId, MiniGameMeta> = {
   color_picker: {
     id: 'color_picker',
     title: '컬러 메모리',
-    subtitle: '잠깐 본 색을 똑같이 조색!',
+    subtitle: '목표 색을 똑같이 조색!',
     emoji: '🖌️',
     accentColor: '#FFD23F',
-    howToPlay: '3초 동안 목표 색깔을 잘 기억한 뒤\n컬러 피커로 최대한 똑같이 맞혀보세요!',
+    howToPlay: '제시된 목표 색깔을 보며\n컬러 피커로 최대한 똑같이 맞춰보세요!',
   },
 };
 

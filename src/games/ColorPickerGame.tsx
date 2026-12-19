@@ -21,7 +21,7 @@ export function ColorPickerGame({
 }: ColorPickerGameProps) {
   const state = room.gameState as ColorPickerState | null;
   const [pickedHex, setPickedHex] = useState('#808080');
-  const [leftSec, setLeftSec] = useState(3);
+  const [leftSec, setLeftSec] = useState(18);
 
   useEffect(() => {
     const iv = setInterval(() => {
@@ -58,11 +58,11 @@ export function ColorPickerGame({
           🖌️ 컬러 메모리
         </span>
         <span className="toy-pill" style={{ background: 'var(--brand-yellow)' }}>
-          {state.phase === 'memorize' ? `👀 기억 ${leftSec}초` : `⏳ ${leftSec}초`}
+          ⏳ {leftSec}초
         </span>
       </div>
 
-      {/* Target Color / Hidden Stage */}
+      {/* Target Color Stage */}
       <div
         className="toy-card pop-in"
         style={{
@@ -77,45 +77,20 @@ export function ColorPickerGame({
           background: '#FFFFFF',
         }}
       >
-        {state.phase === 'memorize' && state.targetHex ? (
-          <>
-            <div
-              style={{
-                width: 96,
-                height: 96,
-                borderRadius: 24,
-                background: state.targetHex,
-                border: '3px solid var(--ink)',
-              }}
-            />
-            <div className="font-display" style={{ fontSize: '1.35rem' }}>
-              이 색깔을 기억하세요!
-            </div>
-          </>
-        ) : (
-          <>
-            <div
-              style={{
-                width: 96,
-                height: 96,
-                borderRadius: 24,
-                background: 'var(--surface-muted)',
-                border: '3px dashed var(--ink)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '2.2rem',
-              }}
-            >
-              🎨
-            </div>
-            <div className="font-display" style={{ fontSize: '1.25rem' }}>
-              {state.phase === 'done'
-                ? '결과 집계 중...'
-                : '방금 본 색깔을 피커로 재현하세요!'}
-            </div>
-          </>
-        )}
+        <div
+          style={{
+            width: 96,
+            height: 96,
+            borderRadius: 24,
+            background: state.targetHex ?? 'var(--surface-muted)',
+            border: '3px solid var(--ink)',
+          }}
+        />
+        <div className="font-display" style={{ fontSize: '1.3rem' }}>
+          {state.phase === 'done'
+            ? '결과 집계 중...'
+            : '이 색깔과 똑같이 맞춰보세요!'}
+        </div>
       </div>
 
       {/* Color Picker Control */}
